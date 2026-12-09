@@ -2509,7 +2509,8 @@ class EdgeRuntime:
                     self._tower_pass_until = 0.0
                 if time.monotonic() < self._tower_pass_until:
                     event = 'judge_pass'
-            tower.request(event, settings['events'][event])
+                pulse_id = self._tower_pass_cycle if event == 'judge_pass' else None
+            tower.request(event, settings['events'][event], pulse_id=pulse_id)
         except Exception:
             log.exception('Light tower update failed')
 

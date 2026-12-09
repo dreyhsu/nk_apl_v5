@@ -126,7 +126,7 @@ def light_indicator(state, stale=False):
     return {
         'camera_on': ('READY', GREEN),
         'auto_capture_start': ('INSPECTING', AMBER),
-        'judge_timeout': ('NG', RED),
+        'judge_timeout': ('NG', AMBER),
         'judge_ng': ('NG', RED),
         'judge_pass': ('OK', GREEN),
     }.get(tower.get('requested_event') or tower.get('event'), ('OFF', MUTED))

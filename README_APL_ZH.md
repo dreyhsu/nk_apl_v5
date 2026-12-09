@@ -81,6 +81,9 @@ WORKFLOW 上方將系統時間轉為台北時間（UTC+8），以 `HH:MM:SS` 顯
 | `EMPTY_FIXTURE` | Place product in mold |
 
 上述提示使用 `light_tower.events.judge_ng`（預設紅燈快閃），持續比對至原有逾時或 PASS。
+自動比對逾時統一切換 `judge_timeout`（黃燈快閃），即使保留上述異常提示也以逾時燈號為準。
+PASS 時綠燈恆亮 4 秒，並短鳴一次約 0.3 秒；蜂鳴由燈塔背景執行緒自動停止，
+同一件不因 SFIS 上傳等待或重試重複鳴叫。4 秒後恢復綠慢閃，下一件檢驗開始可提前切換燈號。
 信心不足顯示 `Auto-inspecting`；目標符合但連續命中尚未完成時顯示 `Confirming match`。
 證據成功寫入後才顯示 `Pass`，Step4 仍由網頁自動送出。逾時失敗保留該次提示，重試或終止後清除。
 `LIGHT` 顯示選定命令的 READY／INSPECTING／NG／OK，以及 OFF／CONNECTING／ERROR／UNAVAILABLE 連線狀態；

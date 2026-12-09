@@ -3,3 +3,5 @@ flask-cors>=4.0,<7
 waitress>=3.0,<4
 opencv-python-headless>=4.8
 numpy>=1.24
+# Offline Excel diagnostics (scripts/image_match_batch.py)
+openpyxl>=3.1,<4

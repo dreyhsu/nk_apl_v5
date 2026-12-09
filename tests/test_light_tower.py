@@ -92,22 +92,27 @@ class ConfigTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 validated_light_tower(bad)
 
-    def test_the_shipped_station_config_is_valid_and_off(self):
+    def test_the_shipped_station_config_is_valid_and_enabled(self):
         import json
         from pathlib import Path
         raw = json.loads((Path(__file__).resolve().parents[1] / 'config' / 'apl_workflow.json')
                          .read_text(encoding='utf-8'))
         cfg = validated_light_tower(raw['light_tower'])
-        self.assertFalse(cfg['enabled'])
+        self.assertTrue(cfg['enabled'])
         self.assertEqual(cfg['events'], DEFAULT_EVENTS)
+
+    def test_timeout_is_fast_amber_and_pass_has_a_buzzer_pulse(self):
+        self.assertEqual(DEFAULT_EVENTS['judge_timeout'], (0, 4, 0, 0, 0, 0))
+        self.assertEqual(DEFAULT_EVENTS['judge_pass'], (0, 0, 1, 0, 0, 1))
 
 
 class SelectEventTests(unittest.TestCase):
-    def test_qualified_diagnostic_has_priority_over_timeout_and_probe(self):
+    def test_timeout_overrides_diagnostic_but_active_probe_keeps_red_guidance(self):
         for code in ('MCIO_NOT_FULLY_INSERTED', 'MCIO_MISSING', 'COVER_OPEN',
                      'MCIO_MISSING_COVER_OPEN', 'PRODUCT_MISSING'):
             self.assertEqual(select_event(True, 'WAITING_CAPTURE', True, False, code), 'judge_ng')
-            self.assertEqual(select_event(True, 'NOT_MATCHED', False, True, code), 'judge_ng')
+            self.assertEqual(select_event(True, 'NOT_MATCHED', False, True, code), 'judge_timeout')
+            self.assertEqual(select_event(True, 'NOT_MATCHED', False, False, code), 'judge_ng')
             self.assertEqual(select_event(True, 'RECOVERY_REQUIRED', False, True, code), 'camera_on')
             self.assertIsNone(select_event(False, 'WAITING_CAPTURE', True, False, code))
 
@@ -151,16 +156,58 @@ class PatliteTowerTests(unittest.TestCase):
         self.tower.request('camera_on', DEFAULT_EVENTS['camera_on'])
         self.tower.request('camera_on', DEFAULT_EVENTS['camera_on'])
         self.server.wait_for(1)
-        self.tower.request('judge_pass', DEFAULT_EVENTS['judge_pass'])
+        steady_green = (0, 0, 1, 0, 0, 0)
+        self.tower.request('judge_pass', steady_green)
         packets = self.server.wait_for(2)
         time.sleep(0.1)
         self.assertEqual(packets, [run_control_packet(DEFAULT_EVENTS['camera_on']),
-                                   run_control_packet(DEFAULT_EVENTS['judge_pass'])])
+                                   run_control_packet(steady_green)])
         self.assertEqual(len(self.server.packets), 2)
         self.assertEqual(self.server.connections, 1)
         status = self.tower.status()
         self.assertTrue(status['connected'])
         self.assertEqual(status['event'], 'judge_pass')
+
+    def test_pass_buzz_stops_without_camera_ticks_and_does_not_replay(self):
+        self.tower.request('judge_pass', DEFAULT_EVENTS['judge_pass'], pulse_id='c1')
+        packets = self.server.wait_for(2)
+        self.assertEqual(packets, [run_control_packet((0, 0, 1, 0, 0, 1)),
+                                   run_control_packet((0, 0, 1, 0, 0, 0))])
+        self.tower.request('judge_pass', DEFAULT_EVENTS['judge_pass'], pulse_id='c1')
+        self.assertEqual(self.server.wait_for(3, timeout=0.4), packets)
+        self.assertEqual(self.tower.status()['requested_event'], 'judge_pass')
+        self.assertEqual(self.tower.status()['event'], 'judge_pass')
+
+    def test_each_new_pass_cycle_buzzes_once_even_with_same_green_event(self):
+        for index, cycle in enumerate(('c1', 'c2'), start=1):
+            self.tower.request('judge_pass', DEFAULT_EVENTS['judge_pass'], pulse_id=cycle)
+            packets = self.server.wait_for(index * 2)
+            self.assertEqual(packets[-2:], [run_control_packet((0, 0, 1, 0, 0, 1)),
+                                            run_control_packet((0, 0, 1, 0, 0, 0))])
+
+    def test_next_inspection_cancels_pass_buzz_without_restoring_green(self):
+        self.tower.request('judge_pass', DEFAULT_EVENTS['judge_pass'], pulse_id='c1')
+        self.server.wait_for(1)
+        self.tower.request('auto_capture_start', DEFAULT_EVENTS['auto_capture_start'])
+        packets = self.server.wait_for(2)
+        self.assertEqual(packets[-1], run_control_packet((0, 2, 0, 0, 0, 0)))
+        self.assertEqual(self.server.wait_for(3, timeout=0.4), packets)
+
+    def test_failed_buzz_reconnects_with_buzzer_off_instead_of_replaying(self):
+        self.server.reply = b'\x15'
+        self.tower.request('judge_pass', DEFAULT_EVENTS['judge_pass'], pulse_id='c1')
+        packets = self.server.wait_for(4)
+        self.assertEqual(packets[0], run_control_packet((0, 0, 1, 0, 0, 1)))
+        self.assertEqual(packets[-1], run_control_packet((0, 0, 1, 0, 0, 0)))
+        self.server.reply = b'\x06'
+        self.assertEqual(self.server.wait_for(len(packets) + 1)[-1],
+                         run_control_packet((0, 0, 1, 0, 0, 0)))
+
+    def test_closing_during_buzz_clears_lights_and_stops_buzzer(self):
+        self.tower.request('judge_pass', DEFAULT_EVENTS['judge_pass'], pulse_id='c1')
+        self.server.wait_for(1)
+        self.tower.close()
+        self.assertEqual(self.server.wait_for(2)[-1], clear_packet())
 
     def test_close_turns_the_tower_dark(self):
         self.tower.request('camera_on', DEFAULT_EVENTS['camera_on'])
@@ -207,6 +254,7 @@ class RuntimeTickTests(unittest.TestCase):
         except ImportError as exc:  # cv2 missing on a dev Mac
             self.skipTest(str(exc))
         self.requests = []
+        self.pulse_ids = []
         runtime = EdgeRuntime.__new__(EdgeRuntime)
         runtime.lock = threading.RLock()
         runtime.station = SimpleNamespace(light_tower=validated_light_tower(
@@ -221,8 +269,9 @@ class RuntimeTickTests(unittest.TestCase):
                 self.closed = False
                 test.towers.append(self)
 
-            def request(self, event, pattern=None):
+            def request(self, event, pattern=None, *, pulse_id=None):
                 test.requests.append(event)
+                test.pulse_ids.append(pulse_id)
 
             def close(self):
                 self.closed = True
@@ -268,6 +317,7 @@ class RuntimeTickTests(unittest.TestCase):
             self.clock.return_value = now
             self.runtime._light_tower_tick(self.passed(state=state))
         self.assertEqual(self.requests, ['judge_pass'] * 4 + ['camera_on'] * 3)
+        self.assertEqual(self.pulse_ids, ['c1'] * 4 + [None] * 3)
 
     def test_next_inspection_amber_cancels_the_hold_and_new_pass_restarts_it(self):
         self.runtime._light_tower_tick(self.passed())
@@ -334,6 +384,7 @@ class RuntimeTickTests(unittest.TestCase):
         self.runtime._light_tower_tick(self.passed())
         self.runtime._light_tower_tick(self.passed('c2'))
         self.assertEqual(self.requests, ['judge_pass', 'camera_on', 'judge_pass'])
+        self.assertEqual(self.pulse_ids, ['c1', None, 'c2'])
 
     def test_timeout_is_only_the_probe_window_of_this_cycle(self):
         self.runtime._auto.update(armed=True)

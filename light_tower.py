@@ -8,6 +8,7 @@ import logging
 import socket
 import struct
 import threading
+import time
 
 from snapshot_diagnostics import NG_DIAGNOSTICS
 
@@ -27,13 +28,14 @@ CHANNELS = ('red', 'amber', 'green', 'blue', 'white', 'buzzer')
 
 EVENTS = ('camera_on', 'auto_capture_start', 'judge_timeout', 'judge_pass', 'judge_ng')
 PASS_HOLD_SECONDS = 4.0
+PASS_BUZZ_SECONDS = 0.3
 # docs/plan/LIGHT_TOWER_SCHEMA_20261019_ZH.md
 DEFAULT_EVENTS = {
     'camera_on':          (0, 0, 2, 0, 0, 0),
     'auto_capture_start': (0, 2, 0, 0, 0, 0),
-    'judge_timeout':      (4, 0, 0, 0, 0, 0),
+    'judge_timeout':      (0, 4, 0, 0, 0, 0),
     'judge_ng':           (4, 0, 0, 0, 0, 0),
-    'judge_pass':         (0, 0, 1, 0, 0, 0),
+    'judge_pass':         (0, 0, 1, 0, 0, 1),
 }
 LIGHT_TOWER_DEFAULTS = {'enabled': False, 'host': '192.168.10.1', 'port': 10000,
                         'timeout_sec': 1.0, 'events': dict(DEFAULT_EVENTS)}
@@ -106,16 +108,16 @@ def select_event(camera_live, state, auto_armed, timeout_fired, diagnostic_code=
     """The base tower event, before the runtime applies its timed PASS hold.
 
     Qualified template guidance selects judge_ng during probes or after a failed
-    capture. judge_timeout handles the window expiring without specific guidance.
+    capture. judge_timeout takes priority once the auto-capture window expires.
     Other failed manual captures and RECOVERY_REQUIRED fall back to camera_on. PASS_CONFIRM and
     UPLOADING also fall back to camera_on once the four-second hold expires."""
     if not camera_live:
         return None
+    if state == 'NOT_MATCHED' and timeout_fired:
+        return 'judge_timeout'
     if diagnostic_code in NG_DIAGNOSTICS and (state == 'NOT_MATCHED' or
                                                state == 'WAITING_CAPTURE' and auto_armed):
         return 'judge_ng'
-    if state == 'NOT_MATCHED' and timeout_fired:
-        return 'judge_timeout'
     if state == 'JUDGING' or (state == 'WAITING_CAPTURE' and auto_armed):
         return 'auto_capture_start'
     return 'camera_on'
@@ -143,9 +145,14 @@ class PatliteTower:
     def settings(self):
         return (self.host, self.port, self.timeout_sec)
 
-    def request(self, event, pattern=None):
-        """Ask for an event's pattern, or event=None for a dark tower."""
-        wanted = (event, run_control_packet(pattern) if event is not None else clear_packet())
+    def request(self, event, pattern=None, *, pulse_id=None):
+        """Ask for a pattern; a PASS pulse_id identifies one inspection cycle.
+
+        PASS buzzer=1 is a short pulse, stopped by the sender independently of
+        camera ticks. Repeated requests for that cycle never restart the pulse.
+        """
+        wanted = (event, run_control_packet(pattern) if event is not None else clear_packet(),
+                  pulse_id if event == 'judge_pass' else None)
         with self._cond:
             if self._stopping or wanted == self._wanted:
                 return
@@ -164,19 +171,34 @@ class PatliteTower:
         """Turn the tower dark (best effort) and stop the worker."""
         with self._cond:
             if not self._stopping:
-                self._wanted = (None, clear_packet())
+                self._wanted = (None, clear_packet(), None)
                 self._stopping = True
                 self._cond.notify_all()
         self._thread.join(timeout=timeout)
 
     def _worker(self):
+        last_request = None
+        buzzer_until = None
         while True:
             with self._cond:
-                while self._wanted == self._sent and not self._stopping:
-                    self._cond.wait()
-                if self._wanted == self._sent:
-                    break
-                wanted, stopping = self._wanted, self._stopping
+                wanted = self._wanted
+                if wanted != last_request:
+                    last_request = wanted
+                    buzzer_until = (time.monotonic() + PASS_BUZZ_SECONDS
+                                    if wanted is not None and wanted[0] == 'judge_pass'
+                                    and wanted[1][-1] == 1 else None)
+                remaining = None
+                if buzzer_until is not None:
+                    remaining = max(0.0, buzzer_until - time.monotonic())
+                    if remaining == 0:
+                        # Keep all LEDs and the event; only stop the buzzer.
+                        wanted = (wanted[0], wanted[1][:-1] + b'\x00', wanted[2])
+                if wanted == self._sent:
+                    if self._stopping:
+                        break
+                    self._cond.wait(timeout=remaining or None)
+                    continue
+                stopping = self._stopping
             ok = self._send(wanted[1])
             with self._cond:
                 if ok:
@@ -190,7 +212,16 @@ class PatliteTower:
                     break
                 # Forget what the tower shows so the wanted pattern is resent once it is back.
                 self._sent = None
-                self._cond.wait(self.retry_sec)
+                # Do not replay a stale buzz after a slow/failed connection.
+                delay = self.retry_sec
+                if buzzer_until is not None:
+                    remaining = buzzer_until - time.monotonic()
+                    if remaining > 0:
+                        delay = min(delay, remaining)
+                    elif wanted[1][-1] == 1:
+                        delay = 0
+                if self._wanted == last_request:
+                    self._cond.wait(delay)
         self._close_socket()
 
     def _send(self, packet):

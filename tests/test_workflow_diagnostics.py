@@ -140,7 +140,7 @@ class HeaderTests(unittest.TestCase):
     def test_tower_command_connection_and_staleness(self):
         for event, expected, color in (('camera_on', 'READY', GREEN),
                                       ('auto_capture_start', 'INSPECTING', AMBER),
-                                      ('judge_ng', 'NG', RED), ('judge_timeout', 'NG', RED),
+                                      ('judge_ng', 'NG', RED), ('judge_timeout', 'NG', AMBER),
                                       ('judge_pass', 'OK', GREEN)):
             state = {'light_tower': {'enabled': True, 'connected': True,
                                      'requested_event': event, 'event': 'camera_on'}}
