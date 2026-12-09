@@ -10,7 +10,7 @@ from unittest.mock import patch
 import numpy as np
 
 from apl_station import APLStation
-from station_schema import migrate_history
+from station_schema import migrate_history, _migrate_history_v1
 
 
 LEGACY_SCHEMA = '''
@@ -33,6 +33,39 @@ CREATE TABLE outbox (request_id TEXT PRIMARY KEY, cycle_id TEXT NOT NULL,
 
 
 class MigrationTests(unittest.TestCase):
+    def test_version_one_quality_upgrade_is_atomic_and_preserves_old_attempts(self):
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.executescript(LEGACY_SCHEMA)
+        db.execute('INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                   ('old', 'cycle', 'SN-1', 10., 'OK', 'camera', '{}', '{}', 'raw', 'result', 'json'))
+        db.commit()
+        _migrate_history_v1(db)
+        old_row = db.execute('SELECT * FROM attempts').fetchone()
+        class FailingMigrationDB:
+            def execute(self, sql, *args):
+                if sql == 'ALTER TABLE attempts ADD COLUMN contrast REAL':
+                    raise sqlite3.OperationalError('simulated schema write failure')
+                return db.execute(sql, *args)
+
+            def __enter__(self):
+                db.__enter__()
+                return self
+
+            def __exit__(self, *args):
+                return db.__exit__(*args)
+
+        with self.assertRaises(sqlite3.DatabaseError):
+            migrate_history(FailingMigrationDB())
+        self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 1)
+        self.assertNotIn('brightness', [row[1] for row in db.execute('PRAGMA table_info(attempts)')])
+        migrate_history(db)
+        migrate_history(db)
+        self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 2)
+        new_row = db.execute('SELECT * FROM attempts').fetchone()
+        self.assertEqual(new_row[:-3], old_row)
+        self.assertEqual(new_row[-3:], (None, None, None))
+
     def test_legacy_history_is_preserved_and_migration_is_repeatable(self):
         db = sqlite3.connect(':memory:')
         self.addCleanup(db.close)
@@ -85,12 +118,13 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 0)
         db.execute('CREATE TABLE events(cycle_id TEXT, event TEXT, ts REAL)')
         migrate_history(db)
-        self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 1)
+        self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 2)
 
 
 class Matcher:
     def evaluate_snapshot(self, frame):
-        return {'accepted': bool(frame[0, 0, 0]), 'reason': 'test'}
+        return {'accepted': bool(frame[0, 0, 0]), 'reason': 'test',
+                'box': [1, 1, 2, 2] if frame[0, 0, 0] else None}
 
     def draw(self, frame, snapshot):
         return frame.copy()

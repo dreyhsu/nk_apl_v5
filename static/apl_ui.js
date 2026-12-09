@@ -37,6 +37,31 @@ let lastScanStep='';
 let step4Recovery='';
 let autoStep4Cycle='',autoStep4Busy=false,autoCommitSeen='';
 let scannerSettingsBusy=false;
+const moldAlignmentSeen=new Set();
+
+function renderMoldAlignment(station){
+  const panel=$('moldAlignmentWarning'),dialog=$('moldAlignmentDialog');
+  if(!panel||!dialog)return;
+  const check=station?.mold_alignment;
+  const warning=station?.status_stale!==true&&stationFresh()&&check?.outcome==='warning';
+  panel.hidden=!warning;
+  if(!warning){panel.textContent='';if(dialog.open)dialog.close();return}
+  let text=check.message_zh_tw+'\n'+check.message_en;
+  if(Number.isFinite(check.shift_x_px)&&Number.isFinite(check.shift_y_px)&&Number.isFinite(check.rotation_delta_deg)){
+    text+='\n位移 / Shift: X '+check.shift_x_px.toFixed(2)+' px, Y '+check.shift_y_px.toFixed(2)+' px';
+    text+='\n旋轉差 / Rotation change: '+check.rotation_delta_deg.toFixed(2)+'°';
+    text+='\n允許範圍 / Limits: X ±'+check.limits.max_shift_x_px+' px, Y ±'+check.limits.max_shift_y_px+' px, ±'+check.limits.max_rotation_deg+'°';
+  }
+  panel.textContent=text;
+  if(!check.check_id||moldAlignmentSeen.has(check.check_id))return;
+  const key='apl-mold-warning:'+check.check_id;
+  try{if(sessionStorage.getItem(key)){moldAlignmentSeen.add(check.check_id);return}}catch(error){}
+  moldAlignmentSeen.add(check.check_id);
+  try{sessionStorage.setItem(key,'seen')}catch(error){}
+  $('moldAlignmentMessage').textContent=text;
+  if(dialog.open)dialog.close();
+  dialog.show();
+}
 
 // What the operator should do when Step4 does not go through. The raw SFIS text
 // stays in #stationError; this is the "what now" line next to it.
@@ -305,6 +330,7 @@ async function saveScannerSelection(){
 }
 
 function renderStation(station){
+  renderMoldAlignment(station);
   logStationState(station);pollSfisLog();
   // An automatic capture never passes through captureInspection, so the toast the
   // operator used to get on a click has to come from the status it just polled.

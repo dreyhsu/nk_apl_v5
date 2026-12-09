@@ -8,6 +8,44 @@ from pathlib import Path
 
 class OperatorInputUITests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('node'), 'Node.js is unavailable')
+    def test_mold_warning_popup_opens_once_and_leaves_advisory_visible(self):
+        root = Path(__file__).resolve().parents[1]
+        source = (root/'static'/'apl_ui.js').read_text(encoding='utf-8')
+        function = source.split('function renderMoldAlignment(station){', 1)[1].split('\n// ', 1)[0]
+        # Extract the function only; subsequent UI code is not needed by this harness.
+        function = function.split('\nconst ', 1)[0]
+        script = '''
+const assert=require('node:assert/strict');
+const nodes=new Map();
+const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,shows:0,show(){this.open=true;this.shows++},close(){this.open=false}});return nodes.get(id)};
+const moldAlignmentSeen=new Set(),stored=new Map();
+const sessionStorage={getItem:key=>stored.get(key),setItem:(key,value)=>stored.set(key,value)};
+const stationFresh=()=>true;
+''' + 'function renderMoldAlignment(station){' + function + '''
+const station={mold_alignment:{outcome:'warning',check_id:'check1',message_zh_tw:'請調整攝影機',message_en:'Adjust the camera',shift_x_px:21,shift_y_px:0,rotation_delta_deg:0,limits:{max_shift_x_px:20,max_shift_y_px:20,max_rotation_deg:2}}};
+renderMoldAlignment(station);
+assert.equal($('moldAlignmentDialog').shows,1);
+assert.equal($('moldAlignmentWarning').hidden,false);
+assert.match($('moldAlignmentWarning').textContent,/21.00 px/);
+$('moldAlignmentDialog').close();
+renderMoldAlignment(station);
+assert.equal($('moldAlignmentDialog').shows,1);
+assert.equal($('moldAlignmentWarning').hidden,false);
+moldAlignmentSeen.clear(); // Simulate page reload with the same session storage.
+renderMoldAlignment(station);
+assert.equal($('moldAlignmentDialog').shows,1);
+station.mold_alignment.check_id='check2';
+renderMoldAlignment(station);
+assert.equal($('moldAlignmentDialog').shows,2);
+renderMoldAlignment({});
+assert.equal($('moldAlignmentWarning').hidden,true);
+assert.equal($('moldAlignmentDialog').open,false);
+'''
+        result = subprocess.run([shutil.which('node')], input=script, text=True,
+                                capture_output=True, timeout=10, encoding='utf-8')
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node.js is unavailable')
     def test_release_status_controls_execute_without_a_browser(self):
         root = Path(__file__).resolve().parents[1]
         html = (root/'static'/'edge_dashboard.html').read_text(encoding='utf-8')
@@ -103,7 +141,7 @@ assert.equal($('recordState').textContent,'FINALIZING');
         self.assertNotIn("data.append('video',file)", script)
         self.assertNotIn('/video-test/control', script)
         self.assertIn('id="videoTestToolbar" class="inputToolbar hidden"', html)
-        self.assertIn('apl_ui.js?v=20261007-4-timeout-action', html)
+        self.assertIn('apl_ui.js?v=20261209-mold-quality', html)
 
     def test_scanner_search_is_collapsed_and_operator_gate_clears_sn(self):
         root = Path(__file__).resolve().parents[1]

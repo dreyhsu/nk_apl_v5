@@ -12,6 +12,19 @@ def _object(value):
 
 
 def migrate_history(db):
+    _migrate_history_v1(db)
+    if db.execute('PRAGMA user_version').fetchone()[0] >= 2:
+        return
+    with db:
+        db.execute('BEGIN IMMEDIATE')
+        if db.execute('PRAGMA user_version').fetchone()[0] >= 2:
+            return
+        for name in ('brightness', 'contrast', 'sharpness'):
+            db.execute('ALTER TABLE attempts ADD COLUMN ' + name + ' REAL')
+        db.execute('PRAGMA user_version=2')
+
+
+def _migrate_history_v1(db):
     """Run once, in one transaction. Never rewrite existing evidence files."""
     if db.execute('PRAGMA user_version').fetchone()[0] >= 1:
         return

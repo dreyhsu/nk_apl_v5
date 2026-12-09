@@ -121,17 +121,20 @@ class InspectionStore:
 
     def insert_attempt(self, attempt):
         source = attempt['source']
+        quality = attempt['matching'].get('image_quality') or {}
         json_path = attempt['raw_image'].removesuffix('_raw.jpg') + '.json'
         self.db.execute(
             """INSERT INTO attempts
                (attempt_id, cycle_id, sn, captured_at, visual_result, source_mode,
                 source_json, matching_json, raw_path, result_path, json_path,
-                attempt_no, judged_at, judge_pass, capture_trigger)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                attempt_no, judged_at, judge_pass, capture_trigger,
+                brightness, contrast, sharpness)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (attempt['attempt_id'], attempt['cycle_id'], attempt['sn'], attempt['captured_at_epoch'],
              attempt['visual_result'], str(source.get('mode') or 'camera'), json.dumps(source, ensure_ascii=False),
              json.dumps(attempt['matching'], ensure_ascii=False), attempt['raw_image'], attempt['result_image'], json_path,
-             attempt['attempt_no'], attempt['judged_at_epoch'], attempt['judge_pass'], attempt['capture_trigger']),
+             attempt['attempt_no'], attempt['judged_at_epoch'], attempt['judge_pass'], attempt['capture_trigger'],
+             quality.get('brightness'), quality.get('contrast'), quality.get('sharpness')),
         )
 
     def discard_uncommitted(self, attempt_id, captured_at):

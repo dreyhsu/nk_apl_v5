@@ -2738,6 +2738,26 @@ class EdgeRuntime:
                     self._auto['suspended_cycle'] = None
         return result
 
+    def alignment_frame(self):
+        """Copy a fresh unannotated frame and return a camera-source validity guard."""
+        with self.lock:
+            generation = self._camera_generation
+            backend = self.backend
+            lifecycle = (self.stop_event.is_set(), self._stopping, self._release_failed)
+            captured = self.last_frame_monotonic
+            frame = self.latest_raw
+            unavailable = (self.stop_event.is_set() or self._stopping or self._release_failed
+                           or frame is None or captured is None
+                           or time.monotonic() - captured > 3.0)
+            copied = None if unavailable else frame.copy()
+
+        def current():
+            with self.lock:
+                return (generation == self._camera_generation and backend is self.backend
+                        and lifecycle == (self.stop_event.is_set(), self._stopping, self._release_failed))
+
+        return copied, current
+
     def capture_and_inspect(self, source_context=None, *, target=None, expected=None,
                             camera_generation=None) -> Dict[str, Any]:
         station = self.station if target is None else target

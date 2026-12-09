@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 
 from apl_matching import UNKNOWN, APLMatcher  # noqa: E402
 from snapshot_diagnostics import winner_diagnostic  # noqa: E402
+from image_quality import measure_match_quality  # noqa: E402
 
 SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 # Parse IDs from the right: SN and station results may contain underscores.
@@ -35,7 +36,8 @@ BASE_COLUMNS = [
     "ng_gap", "threshold", "min_gap", "score_margin", "gap_margin", "winning_state",
     "winning_score", "winning_gap", "diagnostic_code", "failed_reject_states",
     "mcio_card_present", "cover_closed", "card_margin", "cover_margin", "template",
-    "angle_deg", "image_width", "image_height", "evaluation_ms", "metadata_warning", "error",
+    "angle_deg", "brightness", "contrast", "sharpness",
+    "image_width", "image_height", "evaluation_ms", "metadata_warning", "error",
 ]
 
 
@@ -86,6 +88,8 @@ def inspect_image(path, root, matcher):
         started = time.perf_counter()
         snapshot = matcher.inspection_mode == "single_snapshot_cover_card"
         result = matcher.evaluate_snapshot(frame) if snapshot else matcher.evaluate(frame)
+        passed = bool(result['accepted']) if snapshot else result['raw'] != UNKNOWN
+        quality = measure_match_quality(frame, result.get('box')) if passed else {}
         row["evaluation_ms"] = (time.perf_counter() - started) * 1000
     except (OSError, ValueError, cv2.error) as exc:
         row.update(detect_result="ERROR", error=str(exc))
@@ -100,6 +104,7 @@ def inspect_image(path, root, matcher):
                failed_reject_states=", ".join(result.get("failed_reject_states", [])),
                template=result.get("template"), angle_deg=result.get("angle_deg"), **diagnostic)
     row.update(result.get("conditions", {}))
+    row.update({key: quality.get(key) for key in ('brightness', 'contrast', 'sharpness')})
     for state, score in result["class_scores"].items():
         row[f"score:{state}"] = score
         row[f"angle_deg:{state}"] = result.get("class_angles_deg", {}).get(state)
@@ -188,6 +193,10 @@ def write_report(output, rows, skipped, matcher, config_path, input_root):
         ["Margins", "score_margin = match_score - threshold; gap_margin = ng_gap - min_gap."],
         ["Timestamps", "Filename Z is UTC; Excel datetime cells are displayed in UTC with milliseconds."],
         ["Missing values", "Blank diagnostics mean unavailable, including failed image evaluations."],
+        ["Quality crop", "Accepted match box from the unannotated original BGR frame; PASS only."],
+        ["Brightness", "Mean OpenCV grayscale intensity (0–255)."],
+        ["Contrast", "Population standard deviation of grayscale intensity."],
+        ["Sharpness", "Variance of cv2.Laplacian(gray, cv2.CV_64F), default kernel and border."],
         [],
         ["Folder", "Images", "PASS", "NOT_MATCHED", "ERROR", "Min score", "Mean score", "Min NG gap", "Mean NG gap"],
         ["ALL", *aggregate(rows)],

@@ -14,6 +14,8 @@ from pathlib import Path
 from apl_matching import APLMatcher, StableStateFilter, UNKNOWN
 from dmz_client import DMZClient, bypass_enabled
 from inspection_store import InspectionStore
+from image_quality import measure_match_quality
+from mold_alignment import MoldAlignment
 from light_tower import validated_light_tower
 from workflow_view import STEP_LABELS
 
@@ -21,10 +23,14 @@ log = logging.getLogger('camera.lifecycle')
 
 
 class APLStation:
-    def __init__(self, config_path: Path, data_dir: Path, *, transport=None, matcher=None, local_mode=None, test_mode=False):
+    def __init__(self, config_path: Path, data_dir: Path, *, transport=None, matcher=None, local_mode=None, test_mode=False,
+                 alignment_frame_provider=None):
         self.config_path = Path(config_path).resolve()
         config_bytes = self.config_path.read_bytes()
         self.config = json.loads(config_bytes)
+        self.alignment_frame_provider = alignment_frame_provider
+        self.mold_checker = MoldAlignment(self.config.get('mold_alignment'), self.config_path)
+        self.mold_alignment = None
         dmz_config = self.config.get("dmz") or {}
         if "sfis_enabled" in dmz_config:
             raise ValueError("dmz.sfis_enabled is obsolete; explicitly migrate to dmz.bypass_sfis")
@@ -258,6 +264,7 @@ class APLStation:
         self.sn_request_id, self.report_request_id = row["sn_request_id"], row["report_request_id"]
         self.step_index, self.result, self.created_at = row["step_index"], row["result"], row["created_at"]
         detail = json.loads(row["detail_json"])
+        self.mold_alignment = detail.get('mold_alignment')
         self.step_times = detail.get("step_times", [])
         self.started_at = detail.get("started_at")
         self.completed_at = detail.get("completed_at")
@@ -316,7 +323,7 @@ class APLStation:
                              "completed_at": self.completed_at, "dmz_profile": self.cycle_profile,
                              "fingerprints": self.cycle_fingerprints, "station_id": self.cycle_station_id,
                              "cycle_operator": self.cycle_operator, "matching": self.matching,
-                             "mcio_sn": self.mcio_sn}, ensure_ascii=False)
+                             "mcio_sn": self.mcio_sn, "mold_alignment": self.mold_alignment}, ensure_ascii=False)
         self.db.execute("""INSERT INTO cycles
             (cycle_id, sn, source, state, result, created_at, updated_at,
              sn_request_id, report_request_id, step_index, detail_json,
@@ -388,6 +395,7 @@ class APLStation:
         self.matching = self._empty_matching()
 
     def _clear_cycle(self):
+        self.mold_alignment = None
         self.attempt_count = 0
         self._clear_matching()
         self.state = "WAITING_SN"
@@ -435,7 +443,8 @@ class APLStation:
                               "operator_required": self._operator_required(),
                               "local_mode": self.local_mode, "test_mode": self.test_mode,
                               "step_index": self.step_index, "total_steps": len(steps), "steps": steps,
-                              "matching": self.matching, "sop": sop, "dmz": dmz, "last_error": self.last_error,
+                              "matching": self.matching, "mold_alignment": self.mold_alignment,
+                              "sop": sop, "dmz": dmz, "last_error": self.last_error,
                               "last_result": self.last_result, "result": self.result,
                               "storage_error": self.storage_error, "started_at": self.started_at,
                               "completed_at": self.completed_at,
@@ -485,7 +494,7 @@ class APLStation:
             "operator_required": self._operator_required(),
             "local_mode": self.local_mode, "test_mode": self.test_mode,
             "step_index": 1 if passed else 0, "total_steps": 1, "steps": [step],
-            "matching": matching, "sop": sop, "dmz": transport,
+            "matching": matching, "mold_alignment": self.mold_alignment, "sop": sop, "dmz": transport,
             "last_error": self.last_error, "last_result": self.last_result,
             "result": result, "storage_error": self.storage_error,
             "started_at": self.started_at, "completed_at": self.completed_at,
@@ -658,6 +667,7 @@ class APLStation:
         sn = self._clean_serial(sn, "SN", "sn_max_length")
         gate_cycle = None
         with self.lock:
+            previous_cycle = self.cycle_id
             if self.closed:
                 return self._reply("Station is closed")
             if self.storage_error:
@@ -666,9 +676,39 @@ class APLStation:
                 reply, gate_cycle = self._accept_mcio_locked(sn, source)
             else:
                 reply, gate_cycle = self._accept_sn_locked(sn, source)
+            new_cycle = self.cycle_id if self.cycle_id and self.cycle_id != previous_cycle else None
+        if new_cycle and self.mold_checker.enabled:
+            self._check_mold_alignment(new_cycle)
+            with self.lock:
+                if self.closed or self.cycle_id != new_cycle:
+                    return self._reply('Mold alignment result was discarded because the cycle changed')
+                reply = self._reply()
         if gate_cycle is None:
             return reply
         return self._gate_step1(gate_cycle)
+
+    def _check_mold_alignment(self, cycle_id):
+        """Never hold station/camera locks while extracting ORB features."""
+        with self.lock:
+            generation = self.generation
+        frame, current = None, lambda: True
+        provider_error = None
+        try:
+            if self.alignment_frame_provider is not None:
+                frame, current = self.alignment_frame_provider()
+        except Exception as exc:
+            provider_error = str(exc)
+        result = self.mold_checker.check(frame, self.config.get('reference_size', [1920, 1080]))
+        if provider_error:
+            result['detail'] = provider_error
+        result.update(check_id=uuid.uuid4().hex, checked_at=time.time())
+        if not current():
+            return
+        with self.lock:
+            if self.closed or self.cycle_id != cycle_id or self.generation != generation:
+                return
+            self.mold_alignment = result
+            self._save('MOLD_ALIGNMENT_CHECKED', result)
 
     def _accept_sn_locked(self, sn, source):
         if not self.snapshot_mode and self.state == "SN_CONFIRM" and self.sn == sn:
@@ -1058,6 +1098,8 @@ class APLStation:
             match = dict(matched)
             timeout = source.get("auto_capture_trigger") == "timeout"
             accepted = bool(match.get("accepted")) and not timeout
+            # Recompute on the committed frame, even when a live probe supplied scores.
+            match['image_quality'] = measure_match_quality(frame, match.get('box')) if accepted else None
             auto_pass = bool(timeout_pass) and not accepted
             if auto_pass:
                 match["timeout_auto_pass"] = True

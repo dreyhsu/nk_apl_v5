@@ -242,6 +242,7 @@ def station():
                 BASE_DIR / 'config' / 'apl_workflow.json',
                 Path(os.environ.get('APL_DATA_DIR', str(BASE_DIR / 'runtime_data' / 'apl'))),
                 test_mode=DEMO,
+                alignment_frame_provider=EDGE.alignment_frame,
             )
             EDGE.station = STATION
         return STATION

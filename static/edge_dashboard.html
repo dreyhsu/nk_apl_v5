@@ -204,6 +204,12 @@ button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:no
               </li>
             </ol>
             <div id="stationRecovery" class="stationRecovery" role="alert"></div>
+            <div id="moldAlignmentWarning" class="controlHint" role="alert" hidden style="white-space:pre-line;color:#ffbf47"></div>
+            <dialog id="moldAlignmentDialog" aria-labelledby="moldAlignmentTitle" style="position:fixed;top:18%;max-width:560px;width:80%;z-index:1000;border:2px solid #d99a22;border-radius:12px;padding:24px;background:#182233;color:#fff;box-shadow:0 12px 60px #0008">
+              <h3 id="moldAlignmentTitle">攝影機校準提醒 · Camera alignment warning</h3>
+              <p id="moldAlignmentMessage" style="white-space:pre-line"></p>
+              <button class="action" onclick="document.getElementById('moldAlignmentDialog').close()">知道了／繼續 · Acknowledge / Continue</button>
+            </dialog>
             <div class="controlHint">The browser reads physical US-key positions, so both serial numbers are independent of the active input language.</div>
             <div class="stationFooterActions">
               <button id="terminateInspection" class="action" onclick="stationAction('terminate')" disabled>Terminate Inspection</button>
@@ -414,6 +420,6 @@ setInterval(()=>{if(lastStatus.recording&&recSince)$('recTimer').textContent=fmt
 window.addEventListener('beforeunload',e=>{if(settingsDirty){e.preventDefault();e.returnValue=''}});
 for(const evt of ['change','input'])document.addEventListener(evt,e=>{if(e.target&&e.target.closest&&e.target.closest('#pageSettings'))markSettingsDirty()});
 </script>
-<script>const aplScript=document.createElement('script');aplScript.src=APP_BASE+'/static/apl_ui.js?v=20261007-4-timeout-action';document.body.appendChild(aplScript);</script>
+<script>const aplScript=document.createElement('script');aplScript.src=APP_BASE+'/static/apl_ui.js?v=20261209-mold-quality';document.body.appendChild(aplScript);</script>
 </body>
 </html>

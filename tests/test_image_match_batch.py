@@ -95,7 +95,17 @@ class BatchReportTests(unittest.TestCase):
         self.assertEqual(len(rows), 3)
         matcher = APLMatcher(self.config, self.config_path)
         for path, row in zip(images, rows):
-            result = matcher.evaluate_snapshot(cv2.imread(str(path)))
+            frame = cv2.imread(str(path))
+            result = matcher.evaluate_snapshot(frame)
+            if result['accepted']:
+                x, y, w, h = result['box']
+                gray = cv2.cvtColor(frame[y:y+h, x:x+w], cv2.COLOR_BGR2GRAY)
+                expected_quality = (gray.mean(), gray.std(), cv2.Laplacian(gray, cv2.CV_64F).var())
+                for key, value in zip(('brightness', 'contrast', 'sharpness'), expected_quality):
+                    self.assertIsInstance(row[key], (int, float))
+                    self.assertAlmostEqual(row[key], value)
+            else:
+                self.assertTrue(all(row[key] is None for key in ('brightness', 'contrast', 'sharpness')))
             self.assertEqual(row["relative_path"], path.relative_to(self.inputs).as_posix())
             self.assertEqual(row["detect_result"], "PASS" if result["accepted"] else "NOT_MATCHED")
             self.assertAlmostEqual(row["match_score"], result["score"])
