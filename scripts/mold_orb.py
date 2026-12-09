@@ -4,6 +4,15 @@
 Example (run from the repository root)::
 
     python scripts/mold_orb.py --frame camera_frame.jpg --output test_output/mold.jpg
+    python scripts/mold_orb.py --folder camera_images --seed 42
+
+Folder mode reads only image files directly inside the input folder (no
+recursion). It detects each original and eight independently rotated/shifted
+copies, saving nine overlays per source under <folder>/output/, plus reference
+features and results.json. Each copy is generated from the unannotated source
+at its original resolution, with black fill outside the transformed image.
+Default random ranges are +/-10 degrees clockwise and +/-50 pixels per axis.
+Use --rotation-range, --shift-range and --seed to control augmentation.
 
 Outputs the annotated frame, a *_features.jpg view of reference ORB keypoints,
 and a *.json result. Coordinates are pixels in the original input frame, with
@@ -29,6 +38,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 
 
 def read_image(path):
@@ -206,6 +216,11 @@ def draw_overlay(frame, result):
     lines = [status, details]
     if measurements:
         lines.append("  ".join(measurements))
+    augmentation = result.get("augmentation")
+    if augmentation is not None:
+        lines.append(f"Applied: rotation={augmentation['rotation_deg']:+.2f} deg  "
+                     f"shift X={augmentation['shift_x_px']:+.1f} "
+                     f"Y={augmentation['shift_y_px']:+.1f} px")
     for index, text in enumerate(lines):
         origin = (12, 28 + 28 * index)
         cv2.putText(overlay, text, origin, cv2.FONT_HERSHEY_SIMPLEX,
@@ -215,12 +230,93 @@ def draw_overlay(frame, result):
     return overlay
 
 
+def random_variants(frame, rng, rotation_range=10.0, shift_range=50.0):
+    """Yield eight independent transformations; positive angles are clockwise."""
+    h, w = frame.shape[:2]
+    for index in range(1, 9):
+        angle = float(rng.uniform(-rotation_range, rotation_range))
+        dx, dy = rng.uniform(-shift_range, shift_range, size=2).tolist()
+        # OpenCV's positive rotation is counterclockwise; our output uses +CW.
+        matrix = cv2.getRotationMatrix2D(((w - 1) / 2, (h - 1) / 2), -angle, 1.0)
+        matrix[:, 2] += [dx, dy]
+        transformed = cv2.warpAffine(frame, matrix, (w, h), flags=cv2.INTER_LINEAR,
+                                     borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+        yield transformed, dict(index=index, rotation_deg=angle,
+                                shift_x_px=dx, shift_y_px=dy, matrix_2x3=matrix.tolist())
+
+
+def process_folder(folder, detector, template_path, *, rotation_range=10.0,
+                   shift_range=50.0, seed=None):
+    """Snapshot top-level inputs before writing any outputs; never read output/."""
+    folder = Path(folder).resolve()
+    images = sorted(path for path in folder.iterdir()
+                    if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+    if not images:
+        raise ValueError(f"No supported images directly inside {folder}")
+    output = folder / "output"
+    if output.is_symlink():
+        raise ValueError("The output/ directory must not be a symbolic link")
+    output.mkdir(exist_ok=True)
+    feature_path = output / "reference_features.jpg"
+    report_path = output / "results.json"
+    # Preserve inputs even if --template points into an existing output folder.
+    destinations = [feature_path, report_path]
+    for path in images:
+        destinations.extend(output / f"{path.name}_{tag}_overlay.jpg"
+                            for tag in ["original"] + [f"variant_{i:02d}" for i in range(1, 9)])
+    protected = {template_path.resolve(), *(path.resolve() for path in images)}
+    if any(path.resolve() in protected for path in destinations):
+        raise ValueError("Output paths must not overwrite template or input images")
+    write_image(feature_path, detector.reference_features())
+    report = dict(input_folder=str(folder), template=str(template_path.resolve()),
+                  seed=seed, variants_per_image=8, rotation_range_deg=rotation_range,
+                  shift_range_px=shift_range,
+                  coordinate_system="each output frame pixels; origin top-left; X right; Y down",
+                  results=[], errors=[])
+    rng = np.random.default_rng(seed)
+    for path in images:
+        try:
+            frame = read_image(path)
+            original = dict(index=0, rotation_deg=0.0, shift_x_px=0.0, shift_y_px=0.0,
+                            matrix_2x3=[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+            def frames():
+                yield frame, original
+                yield from random_variants(frame, rng, rotation_range, shift_range)
+            for image, augmentation in frames():
+                index = augmentation["index"]
+                tag = "original" if index == 0 else f"variant_{index:02d}"
+                destination = output / f"{path.name}_{tag}_overlay.jpg"
+                result = detector.detect(image)
+                result.update(frame=str(path), overlay=str(destination), augmentation=augmentation)
+                write_image(destination, draw_overlay(image, result))
+                report["results"].append(result)
+                status = "FOUND" if result["found"] else f"NOT FOUND ({result['reason']})"
+                print(f"{path.name} {tag}: {status}")
+        except (OSError, ValueError, cv2.error) as exc:
+            report["errors"].append(dict(frame=str(path), error=str(exc)))
+            print(f"{path.name}: ERROR {exc}")
+    report["summary"] = dict(input_images=len(images), overlays=len(report["results"]),
+                               found=sum(r["found"] for r in report["results"]),
+                               not_found=sum(not r["found"] for r in report["results"]),
+                               errors=len(report["errors"]))
+    report_path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(f"Summary: {report['summary']}\nOutput folder: {output}\nResults: {report_path}")
+    return 2 if report["errors"] else 1 if report["summary"]["not_found"] else 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--frame", "--image", required=True, type=Path, help="Input camera image")
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--frame", "--image", type=Path, help="Input camera image or folder")
+    inputs.add_argument("--folder", type=Path, help="Input folder; process top-level images only")
     parser.add_argument("--template", type=Path, default=ROOT / "templates/mold/01.png")
-    parser.add_argument("--output", type=Path, help="Output .jpg or .png overlay")
+    parser.add_argument("--output", type=Path, help="Single-image output .jpg or .png overlay")
+    parser.add_argument("--rotation-range", type=float, default=10.0,
+                        help="Folder mode: maximum absolute random rotation in degrees (default: 10)")
+    parser.add_argument("--shift-range", type=float, default=50.0,
+                        help="Folder mode: maximum absolute random X/Y shift in pixels (default: 50)")
+    parser.add_argument("--seed", type=int, help="Folder mode: nonnegative seed for repeatable variants")
     parser.add_argument("--target-point", type=float, nargs=2, metavar=("X", "Y"),
                         help="Target in template coordinates (default: crop center)")
     parser.add_argument("--nfeatures", type=int, default=4000)
@@ -229,6 +325,29 @@ def main(argv=None):
     parser.add_argument("--min-inlier-ratio", type=float, default=0.5)
     parser.add_argument("--ransac-px", type=float, default=3.0)
     args = parser.parse_args(argv)
+    if (not np.isfinite(args.rotation_range) or not 0 <= args.rotation_range <= 180
+            or not np.isfinite(args.shift_range) or args.shift_range < 0):
+        parser.error("Require 0 <= --rotation-range <= 180 and finite --shift-range >= 0")
+    if args.seed is not None and args.seed < 0:
+        parser.error("--seed must be nonnegative")
+    folder = args.folder if args.folder is not None else args.frame if args.frame.is_dir() else None
+    if folder is not None:
+        if not folder.is_dir():
+            parser.error(f"Input folder does not exist: {folder}")
+        if args.output is not None:
+            parser.error("Folder mode writes to <input folder>/output/; omit --output")
+    # Load and extract reference features once for both modes.
+    try:
+        detector = MoldORB(read_image(args.template), target_point=args.target_point,
+                           nfeatures=args.nfeatures, ratio=args.ratio,
+                           min_inliers=args.min_inliers, min_inlier_ratio=args.min_inlier_ratio,
+                           ransac_px=args.ransac_px)
+        if folder is not None:
+            return process_folder(folder, detector, args.template,
+                                  rotation_range=args.rotation_range, shift_range=args.shift_range,
+                                  seed=args.seed)
+    except (OSError, ValueError, cv2.error) as exc:
+        parser.exit(2, f"Error: {exc}\n")
     output = args.output or ROOT / "test_output" / f"{args.frame.stem}_mold_orb.jpg"
     features_path = output.with_name(output.stem + "_features.jpg")
     json_path = output.with_suffix(".json")
@@ -239,10 +358,6 @@ def main(argv=None):
             or set(destinations) & {args.frame.resolve(), args.template.resolve()}):
         parser.error("Output paths must be distinct and must not overwrite input images")
     try:
-        detector = MoldORB(read_image(args.template), target_point=args.target_point,
-                           nfeatures=args.nfeatures, ratio=args.ratio,
-                           min_inliers=args.min_inliers, min_inlier_ratio=args.min_inlier_ratio,
-                           ransac_px=args.ransac_px)
         frame = read_image(args.frame)
         result = detector.detect(frame)
         result.update(template=str(args.template.resolve()), frame=str(args.frame.resolve()),

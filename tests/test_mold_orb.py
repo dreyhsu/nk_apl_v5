@@ -111,6 +111,78 @@ class MoldORBTests(unittest.TestCase):
                   "--output", str(ROOT / "templates/mold/01.png")])
         self.assertEqual(caught.exception.code, 2)
 
+    def test_folder_variants_are_measured_and_subfolders_are_excluded_on_rerun(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            frame, _ = self.transformed_frame()
+            # Same stem, different extensions must produce separate outputs.
+            for name in ("camera.png", "camera.jpg"):
+                write_image(folder / name, frame)
+            nested = folder / "nested"
+            nested.mkdir()
+            write_image(nested / "ignored.png", frame)
+            output = folder / "output"
+            output.mkdir()
+            write_image(output / "previous.png", frame)
+            (folder / "notes.txt").write_text("not an image")
+            argv = ["--folder", str(folder), "--seed", "42",
+                    "--rotation-range", "4", "--shift-range", "10"]
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = main(argv)
+            self.assertIn(code, (0, 1))
+            report = json.loads((output / "results.json").read_text())
+            self.assertEqual(report["summary"]["input_images"], 2)
+            self.assertEqual(report["summary"]["overlays"], 18)
+            self.assertEqual(len(list(output.glob("*_overlay.jpg"))), 18)
+            self.assertEqual(report["errors"], [])
+            for name in ("camera.png", "camera.jpg"):
+                results = [r for r in report["results"] if Path(r["frame"]).name == name]
+                self.assertEqual([r["augmentation"]["index"] for r in results], list(range(9)))
+                original = results[0]
+                self.assertTrue(original["found"])
+                for result in results[1:]:
+                    augmentation = result["augmentation"]
+                    self.assertLessEqual(abs(augmentation["rotation_deg"]), 4)
+                    self.assertLessEqual(abs(augmentation["shift_x_px"]), 10)
+                    self.assertLessEqual(abs(augmentation["shift_y_px"]), 10)
+                    # Independent comparison: detected pose follows applied motion.
+                    self.assertTrue(result["found"], result)
+                    expected_xy = np.array(augmentation["matrix_2x3"]) @ np.r_[original["xy"], 1]
+                    np.testing.assert_allclose(result["xy"], expected_xy, atol=3)
+                    self.assertAlmostEqual(result["rotation_deg"],
+                                           original["rotation_deg"] + augmentation["rotation_deg"],
+                                           delta=1)
+                    self.assertEqual(read_image(result["overlay"]).shape, frame.shape)
+            # Repeating a run must not recursively process the 18 generated overlays.
+            with contextlib.redirect_stdout(io.StringIO()):
+                main(argv)
+            repeated = json.loads((output / "results.json").read_text())
+            self.assertEqual(repeated["summary"]["input_images"], 2)
+            self.assertEqual(repeated["summary"]["overlays"], 18)
+            self.assertEqual([r["augmentation"] for r in report["results"]],
+                             [r["augmentation"] for r in repeated["results"]])
+
+    def test_folder_continues_after_unreadable_image(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / "bad.png").write_bytes(b"not a valid image")
+            write_image(folder / "blank.png", np.zeros((500, 700, 3), np.uint8))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["--frame", str(folder), "--seed", "3"]), 2)
+            report = json.loads((folder / "output/results.json").read_text())
+            self.assertEqual(report["summary"], dict(input_images=2, overlays=9, found=0,
+                                                     not_found=9, errors=1))
+            self.assertTrue(report["errors"][0]["frame"].endswith("bad.png"))
+
+    def test_folder_requires_images_and_valid_augmentation_ranges(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for flags in ([], ["--rotation-range", "nan"], ["--shift-range", "-1"],
+                          ["--seed", "-1"], ["--output", "anything.jpg"]):
+                with self.subTest(flags=flags), contextlib.redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit) as caught:
+                        main(["--folder", directory, *flags])
+                    self.assertEqual(caught.exception.code, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
