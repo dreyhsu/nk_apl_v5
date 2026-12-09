@@ -69,3 +69,5 @@ docs/archive/runtime_backups/
 Thumbs.db
 .idea/
 .vscode/
+
+test_assets/

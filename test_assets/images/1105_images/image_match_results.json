@@ -39,6 +39,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9843272566795349,
         "EMPTY_FIXTURE_CROOP": 0.21929115056991577
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9843272566795349,
+      "winning_gap": 0.1496778130531311,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (6).png",
       "angle_deg": -1.0,
       "class_angles_deg": {
@@ -50,10 +54,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.052132606506347656,
+        "card_margin": 0.14467638731002808
       }
     }
   },
@@ -100,6 +104,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8014999628067017,
         "EMPTY_FIXTURE_CROOP": 0.295743465423584
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9497038125991821,
+      "winning_gap": 0.10114151239395142,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -111,10 +119,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10114151239395142,
+        "card_margin": 0.14699280261993408
       }
     }
   },
@@ -129,7 +137,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.785089910030365,
       "gap": -0.1905994415283203,
@@ -159,6 +167,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8072493672370911,
         "EMPTY_FIXTURE_CROOP": 0.28501003980636597
       },
+      "winning_state": "50_COVER_CLOSED_CROOP",
+      "winning_score": 0.9756893515586853,
+      "winning_gap": 0.16843998432159424,
+      "diagnostic_code": "MCIO_MISSING",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -170,10 +182,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07772457599639893,
+        "card_margin": -0.1905994415283203
       }
     }
   },
@@ -220,6 +232,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.741589367389679,
         "EMPTY_FIXTURE_CROOP": 0.2818617522716522
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.979073703289032,
+      "winning_gap": 0.2197970747947693,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -231,10 +247,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.2468407154083252,
+        "card_margin": 0.2197970747947693
       }
     }
   },
@@ -278,6 +294,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.3886394500732422,
         "EMPTY_FIXTURE_CROOP": 0.26816362142562866
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.442414253950119,
+      "winning_gap": 0.038412779569625854,
+      "diagnostic_code": null,
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -289,10 +309,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.055615752935409546,
+        "card_margin": 0.038412779569625854
       }
     }
   },
@@ -339,6 +359,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8134686350822449,
         "EMPTY_FIXTURE_CROOP": 0.30350279808044434
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9562119245529175,
+      "winning_gap": 0.1163904070854187,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -350,10 +374,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1163904070854187,
+        "card_margin": 0.16063082218170166
       }
     }
   },
@@ -368,7 +392,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.797163724899292,
       "gap": -0.18460476398468018,
@@ -398,6 +422,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9817684888839722,
         "EMPTY_FIXTURE_CROOP": 0.2706684470176697
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9817684888839722,
+      "winning_gap": 0.18460476398468018,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -409,10 +437,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.06471949815750122,
+        "card_margin": 0.008115589618682861
       }
     }
   },
@@ -459,6 +487,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8176079988479614,
         "EMPTY_FIXTURE_CROOP": 0.2798805236816406
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9822503924369812,
+      "winning_gap": 0.15343624353408813,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -470,10 +502,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.15343624353408813,
+        "card_margin": 0.1814277172088623
       }
     }
   },
@@ -517,6 +549,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.4004824459552765,
         "EMPTY_FIXTURE_CROOP": 0.28772228956222534
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.43937018513679504,
+      "winning_gap": 0.038887739181518555,
+      "diagnostic_code": null,
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -528,10 +564,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.07205504179000854,
+        "card_margin": 0.06608068943023682
       }
     }
   },
@@ -578,6 +614,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8204748630523682,
         "EMPTY_FIXTURE_CROOP": 0.29138630628585815
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9561300873756409,
+      "winning_gap": 0.11127239465713501,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -589,10 +629,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11127239465713501,
+        "card_margin": 0.19521349668502808
       }
     }
   },
@@ -639,6 +679,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8389435410499573,
         "EMPTY_FIXTURE_CROOP": 0.3177395164966583
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9852617979049683,
+      "winning_gap": 0.12480306625366211,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -650,10 +694,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12480306625366211,
+        "card_margin": 0.19920319318771362
       }
     }
   },
@@ -700,6 +744,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8493956923484802,
         "EMPTY_FIXTURE_CROOP": 0.3247489035129547
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.978438675403595,
+      "winning_gap": 0.11615276336669922,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -711,10 +759,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11615276336669922,
+        "card_margin": 0.2157660722732544
       }
     }
   },
@@ -729,7 +777,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8000921010971069,
       "gap": -0.18119966983795166,
@@ -759,6 +807,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8231251835823059,
         "EMPTY_FIXTURE_CROOP": 0.3259437084197998
       },
+      "winning_state": "50_COVER_CLOSED_CROOP",
+      "winning_score": 0.9812917709350586,
+      "winning_gap": 0.15816658735275269,
+      "diagnostic_code": "MCIO_MISSING",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -770,10 +822,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.11237740516662598,
+        "card_margin": -0.18119966983795166
       }
     }
   },
@@ -820,6 +872,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7565311193466187,
         "EMPTY_FIXTURE_CROOP": 0.3345193564891815
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9658101797103882,
+      "winning_gap": 0.18280279636383057,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -831,10 +887,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.21765822172164917,
+        "card_margin": 0.18280279636383057
       }
     }
   },
@@ -881,6 +937,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7637633681297302,
         "EMPTY_FIXTURE_CROOP": 0.28254473209381104
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9619693160057068,
+      "winning_gap": 0.16891443729400635,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -892,10 +952,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.16891443729400635,
+        "card_margin": 0.20404314994812012
       }
     }
   },
@@ -942,6 +1002,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8126479983329773,
         "EMPTY_FIXTURE_CROOP": 0.27261805534362793
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9605762362480164,
+      "winning_gap": 0.13586139678955078,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -953,10 +1017,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13586139678955078,
+        "card_margin": 0.1794610619544983
       }
     }
   },
@@ -1003,6 +1067,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7514371275901794,
         "EMPTY_FIXTURE_CROOP": 0.2775767743587494
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9508627653121948,
+      "winning_gap": 0.18115758895874023,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1014,10 +1082,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.2234620451927185,
+        "card_margin": 0.18115758895874023
       }
     }
   },
@@ -1064,6 +1132,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8034773468971252,
         "EMPTY_FIXTURE_CROOP": 0.30489373207092285
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9550418257713318,
+      "winning_gap": 0.12830060720443726,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1075,10 +1147,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12830060720443726,
+        "card_margin": 0.17838817834854126
       }
     }
   },
@@ -1125,6 +1197,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7955359816551208,
         "EMPTY_FIXTURE_CROOP": 0.25516802072525024
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9637125134468079,
+      "winning_gap": 0.15105509757995605,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1136,10 +1212,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.15105509757995605,
+        "card_margin": 0.17579293251037598
       }
     }
   },
@@ -1186,6 +1262,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7491916418075562,
         "EMPTY_FIXTURE_CROOP": 0.28625577688217163
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9652342796325684,
+      "winning_gap": 0.16924172639846802,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1197,10 +1277,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.21040832996368408,
+        "card_margin": 0.16924172639846802
       }
     }
   },
@@ -1247,6 +1327,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8370727896690369,
         "EMPTY_FIXTURE_CROOP": 0.28216639161109924
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9732312560081482,
+      "winning_gap": 0.13615846633911133,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1258,10 +1342,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13682806491851807,
+        "card_margin": 0.16216444969177246
       }
     }
   },
@@ -1308,6 +1392,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7414714097976685,
         "EMPTY_FIXTURE_CROOP": 0.30049270391464233
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9528849720954895,
+      "winning_gap": 0.18315821886062622,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1319,10 +1407,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.20141708850860596,
+        "card_margin": 0.18315821886062622
       }
     }
   },
@@ -1369,6 +1457,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8232817649841309,
         "EMPTY_FIXTURE_CROOP": 0.2873879373073578
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9763351082801819,
+      "winning_gap": 0.14853781461715698,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -1380,10 +1472,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.14853781461715698,
+        "card_margin": 0.1910233497619629
       }
     }
   },
@@ -1430,6 +1522,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7488574981689453,
         "EMPTY_FIXTURE_CROOP": 0.2986443042755127
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9675424098968506,
+      "winning_gap": 0.18103474378585815,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1441,10 +1537,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.21217429637908936,
+        "card_margin": 0.18103474378585815
       }
     }
   },
@@ -1491,6 +1587,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8403040766716003,
         "EMPTY_FIXTURE_CROOP": 0.2621411979198456
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9720574021339417,
+      "winning_gap": 0.1236833930015564,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1502,10 +1602,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1236833930015564,
+        "card_margin": 0.16552573442459106
       }
     }
   },
@@ -1552,6 +1652,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.73208087682724,
         "EMPTY_FIXTURE_CROOP": 0.3290770351886749
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9457906484603882,
+      "winning_gap": 0.19305419921875,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1563,10 +1667,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.20705711841583252,
+        "card_margin": 0.19305419921875
       }
     }
   },
@@ -1613,6 +1717,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7326313257217407,
         "EMPTY_FIXTURE_CROOP": 0.2681597173213959
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.897304892539978,
+      "winning_gap": 0.13540887832641602,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1624,10 +1732,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13877183198928833,
+        "card_margin": 0.13540887832641602
       }
     }
   },
@@ -1674,6 +1782,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7274359464645386,
         "EMPTY_FIXTURE_CROOP": 0.2595743238925934
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9535173177719116,
+      "winning_gap": 0.187849760055542,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1685,10 +1797,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.18946999311447144,
+        "card_margin": 0.187849760055542
       }
     }
   },
@@ -1735,6 +1847,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8357295393943787,
         "EMPTY_FIXTURE_CROOP": 0.25551679730415344
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9748890995979309,
+      "winning_gap": 0.13915956020355225,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1746,10 +1862,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1430661678314209,
+        "card_margin": 0.1728796362876892
       }
     }
   },
@@ -1795,6 +1911,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.5738349556922913,
         "EMPTY_FIXTURE_CROOP": 0.25231432914733887
       },
+      "winning_state": "50_COVER_CLOSED_CROOP",
+      "winning_score": 0.7437648773193359,
+      "winning_gap": 0.02226245403289795,
+      "diagnostic_code": null,
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1806,10 +1926,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": false,
+        "cover_margin": -0.12807172536849976,
+        "card_margin": -0.1503341794013977
       }
     }
   },
@@ -1824,7 +1944,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8441669344902039,
       "gap": -0.14022845029830933,
@@ -1853,6 +1973,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7361112236976624,
         "EMPTY_FIXTURE_CROOP": 0.29014408588409424
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9843953847885132,
+      "winning_gap": 0.14022845029830933,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1864,10 +1988,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.14022845029830933,
+        "card_margin": 0.20514583587646484
       }
     }
   },
@@ -1914,6 +2038,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8302004933357239,
         "EMPTY_FIXTURE_CROOP": 0.22579523921012878
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9483863115310669,
+      "winning_gap": 0.10144293308258057,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1925,10 +2053,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10144293308258057,
+        "card_margin": 0.13588565587997437
       }
     }
   },
@@ -1975,6 +2103,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8043100833892822,
         "EMPTY_FIXTURE_CROOP": 0.3187733590602875
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9727727770805359,
+      "winning_gap": 0.15326476097106934,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -1986,10 +2118,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.15326476097106934,
+        "card_margin": 0.18592369556427002
       }
     }
   },
@@ -2036,6 +2168,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7563050389289856,
         "EMPTY_FIXTURE_CROOP": 0.2768274247646332
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.971565842628479,
+      "winning_gap": 0.19421494007110596,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2047,10 +2183,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.22367209196090698,
+        "card_margin": 0.19421494007110596
       }
     }
   },
@@ -2097,6 +2233,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8279013633728027,
         "EMPTY_FIXTURE_CROOP": 0.276563435792923
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9537750482559204,
+      "winning_gap": 0.10144174098968506,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2108,10 +2248,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10144174098968506,
+        "card_margin": 0.14751756191253662
       }
     }
   },
@@ -2158,6 +2298,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.700218915939331,
         "EMPTY_FIXTURE_CROOP": 0.24865062534809113
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.878021776676178,
+      "winning_gap": 0.11311161518096924,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": -1.0,
       "class_angles_deg": {
@@ -2169,10 +2313,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11311161518096924,
+        "card_margin": 0.1720212697982788
       }
     }
   },
@@ -2219,6 +2363,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7885856628417969,
         "EMPTY_FIXTURE_CROOP": 0.27306437492370605
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9855877757072449,
+      "winning_gap": 0.17123770713806152,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2230,10 +2378,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.17123770713806152,
+        "card_margin": 0.20664513111114502
       }
     }
   },
@@ -2280,6 +2428,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8321322798728943,
         "EMPTY_FIXTURE_CROOP": 0.2642544209957123
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9581292271614075,
+      "winning_gap": 0.11461389064788818,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2291,10 +2443,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11461389064788818,
+        "card_margin": 0.1546991467475891
       }
     }
   },
@@ -2341,6 +2493,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7295005917549133,
         "EMPTY_FIXTURE_CROOP": 0.25770556926727295
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9413610696792603,
+      "winning_gap": 0.21015697717666626,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2352,10 +2508,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.21015697717666626,
+        "card_margin": 0.21377742290496826
       }
     }
   },
@@ -2402,6 +2558,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7436545491218567,
         "EMPTY_FIXTURE_CROOP": 0.268728107213974
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9584981203079224,
+      "winning_gap": 0.19126319885253906,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (2).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2413,10 +2573,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.2198604941368103,
+        "card_margin": 0.19126319885253906
       }
     }
   },
@@ -2431,7 +2591,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8201576471328735,
       "gap": -0.16188812255859375,
@@ -2460,6 +2620,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7535595297813416,
         "EMPTY_FIXTURE_CROOP": 0.27497631311416626
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9820457696914673,
+      "winning_gap": 0.16188812255859375,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2471,10 +2635,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.16188812255859375,
+        "card_margin": 0.18160349130630493
       }
     }
   },
@@ -2521,6 +2685,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8403440117835999,
         "EMPTY_FIXTURE_CROOP": 0.30545130372047424
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9419594407081604,
+      "winning_gap": 0.0846245288848877,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2532,10 +2700,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.0846245288848877,
+        "card_margin": 0.14399701356887817
       }
     }
   },
@@ -2582,6 +2750,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8554149866104126,
         "EMPTY_FIXTURE_CROOP": 0.2662339210510254
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9459246397018433,
+      "winning_gap": 0.09050965309143066,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2593,10 +2765,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10704433917999268,
+        "card_margin": 0.13371986150741577
       }
     }
   },
@@ -2641,6 +2813,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.31876635551452637,
         "EMPTY_FIXTURE_CROOP": 0.9760571122169495
       },
+      "winning_state": "EMPTY_FIXTURE_CROOP",
+      "winning_score": 0.9760571122169495,
+      "winning_gap": 0.6055548787117004,
+      "diagnostic_code": "PRODUCT_MISSING",
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -2652,10 +2828,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07386231422424316,
+        "card_margin": 0.02187514305114746
       }
     }
   },
@@ -2702,6 +2878,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.821280300617218,
         "EMPTY_FIXTURE_CROOP": 0.3158039152622223
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9656500816345215,
+      "winning_gap": 0.13262075185775757,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2713,10 +2893,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13262075185775757,
+        "card_margin": 0.15865027904510498
       }
     }
   },
@@ -2763,6 +2943,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8056194186210632,
         "EMPTY_FIXTURE_CROOP": 0.256320983171463
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9634194374084473,
+      "winning_gap": 0.12941277027130127,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2774,10 +2958,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12941277027130127,
+        "card_margin": 0.17022359371185303
       }
     }
   },
@@ -2792,7 +2976,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.7964508533477783,
       "gap": -0.18729406595230103,
@@ -2822,6 +3006,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9837449193000793,
         "EMPTY_FIXTURE_CROOP": 0.26169344782829285
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9837449193000793,
+      "winning_gap": 0.1620836853981018,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (3).png",
       "angle_deg": -1.0,
       "class_angles_deg": {
@@ -2833,10 +3021,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07629990577697754,
+        "card_margin": -0.02521038055419922
       }
     }
   },
@@ -2883,6 +3071,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8146988749504089,
         "EMPTY_FIXTURE_CROOP": 0.2832368016242981
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9602680206298828,
+      "winning_gap": 0.11034554243087769,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2894,10 +3086,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11034554243087769,
+        "card_margin": 0.17497491836547852
       }
     }
   },
@@ -2944,6 +3136,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8151311874389648,
         "EMPTY_FIXTURE_CROOP": 0.2538568377494812
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9600915908813477,
+      "winning_gap": 0.11715775728225708,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -2955,10 +3151,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11715775728225708,
+        "card_margin": 0.15435552597045898
       }
     }
   },
@@ -3005,6 +3201,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8490144610404968,
         "EMPTY_FIXTURE_CROOP": 0.24884754419326782
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9607154130935669,
+      "winning_gap": 0.10327541828155518,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3016,10 +3216,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10327541828155518,
+        "card_margin": 0.18074458837509155
       }
     }
   },
@@ -3066,6 +3266,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8180831670761108,
         "EMPTY_FIXTURE_CROOP": 0.28491073846817017
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9548824429512024,
+      "winning_gap": 0.11366355419158936,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3077,10 +3281,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11366355419158936,
+        "card_margin": 0.16214144229888916
       }
     }
   },
@@ -3127,6 +3331,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8284379243850708,
         "EMPTY_FIXTURE_CROOP": 0.2770278751850128
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9623197913169861,
+      "winning_gap": 0.09179925918579102,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3138,10 +3346,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09179925918579102,
+        "card_margin": 0.1610289216041565
       }
     }
   },
@@ -3188,6 +3396,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8307112455368042,
         "EMPTY_FIXTURE_CROOP": 0.2566249370574951
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9565744996070862,
+      "winning_gap": 0.10013025999069214,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3199,10 +3411,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10013025999069214,
+        "card_margin": 0.17637211084365845
       }
     }
   },
@@ -3249,6 +3461,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7577769756317139,
         "EMPTY_FIXTURE_CROOP": 0.27246975898742676
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9080081582069397,
+      "winning_gap": 0.0778735876083374,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3260,10 +3476,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.0778735876083374,
+        "card_margin": 0.1758996844291687
       }
     }
   },
@@ -3310,6 +3526,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8245060443878174,
         "EMPTY_FIXTURE_CROOP": 0.28660061955451965
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9573030471801758,
+      "winning_gap": 0.10134005546569824,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3321,10 +3541,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10134005546569824,
+        "card_margin": 0.16752910614013672
       }
     }
   },
@@ -3371,6 +3591,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8161030411720276,
         "EMPTY_FIXTURE_CROOP": 0.29097938537597656
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9721879363059998,
+      "winning_gap": 0.13224148750305176,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3382,10 +3606,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13224148750305176,
+        "card_margin": 0.19120067358016968
       }
     }
   },
@@ -3432,6 +3656,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8161882162094116,
         "EMPTY_FIXTURE_CROOP": 0.3262203335762024
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9651345610618591,
+      "winning_gap": 0.12251251935958862,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3443,10 +3671,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12251251935958862,
+        "card_margin": 0.165574312210083
       }
     }
   },
@@ -3461,7 +3689,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8861507177352905,
       "gap": 0.04328125715255737,
@@ -3490,6 +3718,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7831804752349854,
         "EMPTY_FIXTURE_CROOP": 0.3003212809562683
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.8861507177352905,
+      "winning_gap": 0.04328125715255737,
+      "diagnostic_code": null,
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3501,10 +3733,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": 0.04328125715255737,
+        "card_margin": 0.17984896898269653
       }
     }
   },
@@ -3551,6 +3783,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8285287618637085,
         "EMPTY_FIXTURE_CROOP": 0.32032310962677
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9707250595092773,
+      "winning_gap": 0.13111072778701782,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3562,10 +3798,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13111072778701782,
+        "card_margin": 0.17127156257629395
       }
     }
   },
@@ -3612,6 +3848,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.833332359790802,
         "EMPTY_FIXTURE_CROOP": 0.32327961921691895
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9532067179679871,
+      "winning_gap": 0.11080688238143921,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3623,10 +3863,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11080688238143921,
+        "card_margin": 0.134566068649292
       }
     }
   },
@@ -3673,6 +3913,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8342242240905762,
         "EMPTY_FIXTURE_CROOP": 0.2752167284488678
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9583554267883301,
+      "winning_gap": 0.10893142223358154,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3684,10 +3928,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10893142223358154,
+        "card_margin": 0.17545026540756226
       }
     }
   },
@@ -3734,6 +3978,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8112876415252686,
         "EMPTY_FIXTURE_CROOP": 0.33067530393600464
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9512323141098022,
+      "winning_gap": 0.08521389961242676,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3745,10 +3993,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08521389961242676,
+        "card_margin": 0.14574861526489258
       }
     }
   },
@@ -3795,6 +4043,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8100594282150269,
         "EMPTY_FIXTURE_CROOP": 0.25775590538978577
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.959867537021637,
+      "winning_gap": 0.10596305131912231,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3806,10 +4058,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10596305131912231,
+        "card_margin": 0.16100376844406128
       }
     }
   },
@@ -3856,6 +4108,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8210355043411255,
         "EMPTY_FIXTURE_CROOP": 0.3253541588783264
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9612976312637329,
+      "winning_gap": 0.08649426698684692,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3867,10 +4123,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08649426698684692,
+        "card_margin": 0.15909701585769653
       }
     }
   },
@@ -3917,6 +4173,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8220937848091125,
         "EMPTY_FIXTURE_CROOP": 0.2780514359474182
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9512697458267212,
+      "winning_gap": 0.11389374732971191,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3928,10 +4188,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11389374732971191,
+        "card_margin": 0.15889358520507812
       }
     }
   },
@@ -3978,6 +4238,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8270263671875,
         "EMPTY_FIXTURE_CROOP": 0.2979091703891754
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9460365176200867,
+      "winning_gap": 0.10561680793762207,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -3989,10 +4253,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10561680793762207,
+        "card_margin": 0.144370436668396
       }
     }
   },
@@ -4039,6 +4303,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8279544711112976,
         "EMPTY_FIXTURE_CROOP": 0.323381245136261
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.964320182800293,
+      "winning_gap": 0.09460830688476562,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4050,10 +4318,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09460830688476562,
+        "card_margin": 0.16570574045181274
       }
     }
   },
@@ -4100,6 +4368,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8218691349029541,
         "EMPTY_FIXTURE_CROOP": 0.30836254358291626
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9491655230522156,
+      "winning_gap": 0.09478926658630371,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4111,10 +4383,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09478926658630371,
+        "card_margin": 0.14561247825622559
       }
     }
   },
@@ -4161,6 +4433,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8120741844177246,
         "EMPTY_FIXTURE_CROOP": 0.29726991057395935
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9622457027435303,
+      "winning_gap": 0.09454429149627686,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4172,10 +4448,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09454429149627686,
+        "card_margin": 0.16082364320755005
       }
     }
   },
@@ -4222,6 +4498,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8403568863868713,
         "EMPTY_FIXTURE_CROOP": 0.2855997383594513
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9532477259635925,
+      "winning_gap": 0.09456098079681396,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4233,10 +4513,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09456098079681396,
+        "card_margin": 0.15320587158203125
       }
     }
   },
@@ -4283,6 +4563,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8338097333908081,
         "EMPTY_FIXTURE_CROOP": 0.32094094157218933
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9570037722587585,
+      "winning_gap": 0.08869212865829468,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4294,10 +4578,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08869212865829468,
+        "card_margin": 0.15541785955429077
       }
     }
   },
@@ -4344,6 +4628,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8149629235267639,
         "EMPTY_FIXTURE_CROOP": 0.3308657705783844
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9702648520469666,
+      "winning_gap": 0.12817323207855225,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4355,10 +4643,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12817323207855225,
+        "card_margin": 0.18639987707138062
       }
     }
   },
@@ -4405,6 +4693,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8346496224403381,
         "EMPTY_FIXTURE_CROOP": 0.27281463146209717
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9700478315353394,
+      "winning_gap": 0.11595505475997925,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4416,10 +4708,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11595505475997925,
+        "card_margin": 0.18180513381958008
       }
     }
   },
@@ -4466,6 +4758,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8276076912879944,
         "EMPTY_FIXTURE_CROOP": 0.2864230275154114
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9464318752288818,
+      "winning_gap": 0.08897697925567627,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4477,10 +4773,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08897697925567627,
+        "card_margin": 0.14203119277954102
       }
     }
   },
@@ -4527,6 +4823,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8352059721946716,
         "EMPTY_FIXTURE_CROOP": 0.3362988233566284
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9724081754684448,
+      "winning_gap": 0.11621159315109253,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4538,10 +4838,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11621159315109253,
+        "card_margin": 0.1820225715637207
       }
     }
   },
@@ -4556,7 +4856,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.817940354347229,
       "gap": -0.16446584463119507,
@@ -4586,6 +4886,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9824061989784241,
         "EMPTY_FIXTURE_CROOP": 0.25432297587394714
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9824061989784241,
+      "winning_gap": 0.16446584463119507,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4597,10 +4901,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07776081562042236,
+        "card_margin": 0.02243441343307495
       }
     }
   },
@@ -4615,7 +4919,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8322542309761047,
       "gap": -0.10746628046035767,
@@ -4645,6 +4949,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9397205114364624,
         "EMPTY_FIXTURE_CROOP": 0.27744078636169434
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9397205114364624,
+      "winning_gap": 0.10746628046035767,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4656,10 +4964,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07856881618499756,
+        "card_margin": 0.032307326793670654
       }
     }
   },
@@ -4674,7 +4982,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8036817908287048,
       "gap": -0.1549035906791687,
@@ -4704,6 +5012,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9585853815078735,
         "EMPTY_FIXTURE_CROOP": 0.2583511471748352
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9585853815078735,
+      "winning_gap": 0.14408421516418457,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4715,10 +5027,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07695126533508301,
+        "card_margin": -0.01081937551498413
       }
     }
   },
@@ -4733,7 +5045,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8301243185997009,
       "gap": -0.0929519534111023,
@@ -4763,6 +5075,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9230762720108032,
         "EMPTY_FIXTURE_CROOP": 0.2464013248682022
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9230762720108032,
+      "winning_gap": 0.0929519534111023,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4774,10 +5090,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.06372475624084473,
+        "card_margin": 0.027101337909698486
       }
     }
   },
@@ -4792,7 +5108,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8415718674659729,
       "gap": -0.028166592121124268,
@@ -4821,6 +5137,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7435968518257141,
         "EMPTY_FIXTURE_CROOP": 0.298902690410614
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.8697384595870972,
+      "winning_gap": 0.028166592121124268,
+      "diagnostic_code": null,
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4832,10 +5152,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.028166592121124268,
+        "card_margin": 0.1337721347808838
       }
     }
   },
@@ -4850,7 +5170,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8282740116119385,
       "gap": -0.11212658882141113,
@@ -4879,6 +5199,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7221056818962097,
         "EMPTY_FIXTURE_CROOP": 0.28864797949790955
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9404006004333496,
+      "winning_gap": 0.11212658882141113,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4890,10 +5214,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.11212658882141113,
+        "card_margin": 0.16372859477996826
       }
     }
   },
@@ -4908,7 +5232,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8321826457977295,
       "gap": -0.09295934438705444,
@@ -4938,6 +5262,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9251419901847839,
         "EMPTY_FIXTURE_CROOP": 0.3017064332962036
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9251419901847839,
+      "winning_gap": 0.09295934438705444,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -4949,10 +5277,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07636427879333496,
+        "card_margin": 0.03763097524642944
       }
     }
   },
@@ -4999,6 +5327,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8125157356262207,
         "EMPTY_FIXTURE_CROOP": 0.29055267572402954
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.983234703540802,
+      "winning_gap": 0.1354866623878479,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5010,10 +5342,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1354866623878479,
+        "card_margin": 0.20401954650878906
       }
     }
   },
@@ -5028,7 +5360,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8427317142486572,
       "gap": -0.14129602909088135,
@@ -5057,6 +5389,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7718085646629333,
         "EMPTY_FIXTURE_CROOP": 0.284775048494339
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9840277433395386,
+      "winning_gap": 0.14129602909088135,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5068,10 +5404,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.14129602909088135,
+        "card_margin": 0.14240050315856934
       }
     }
   },
@@ -5117,6 +5453,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.31802505254745483,
         "EMPTY_FIXTURE_CROOP": 0.9824293255805969
       },
+      "winning_state": "EMPTY_FIXTURE_CROOP",
+      "winning_score": 0.9824293255805969,
+      "winning_gap": 0.6194965243339539,
+      "diagnostic_code": "PRODUCT_MISSING",
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -5128,10 +5468,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.07329371571540833,
+        "card_margin": 0.025568783283233643
       }
     }
   },
@@ -5178,6 +5518,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8221242427825928,
         "EMPTY_FIXTURE_CROOP": 0.2657383978366852
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9694098234176636,
+      "winning_gap": 0.12900209426879883,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5189,10 +5533,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12900209426879883,
+        "card_margin": 0.17278921604156494
       }
     }
   },
@@ -5239,6 +5583,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8055580854415894,
         "EMPTY_FIXTURE_CROOP": 0.3307310938835144
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9535272717475891,
+      "winning_gap": 0.11238539218902588,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5250,10 +5598,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11238539218902588,
+        "card_margin": 0.15932869911193848
       }
     }
   },
@@ -5300,6 +5648,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8454578518867493,
         "EMPTY_FIXTURE_CROOP": 0.25855553150177
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9422511458396912,
+      "winning_gap": 0.06611520051956177,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5311,10 +5663,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.06611520051956177,
+        "card_margin": 0.13196372985839844
       }
     }
   },
@@ -5361,6 +5713,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7576664090156555,
         "EMPTY_FIXTURE_CROOP": 0.25505438446998596
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9133393168449402,
+      "winning_gap": 0.11615145206451416,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5372,10 +5728,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11615145206451416,
+        "card_margin": 0.1482512354850769
       }
     }
   },
@@ -5422,6 +5778,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8203169703483582,
         "EMPTY_FIXTURE_CROOP": 0.2675788700580597
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.944922685623169,
+      "winning_gap": 0.10188770294189453,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5433,10 +5793,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10188770294189453,
+        "card_margin": 0.15250664949417114
       }
     }
   },
@@ -5451,7 +5811,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8427056074142456,
       "gap": -0.13730376958847046,
@@ -5480,6 +5840,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7277636528015137,
         "EMPTY_FIXTURE_CROOP": 0.2772082984447479
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9800093770027161,
+      "winning_gap": 0.13730376958847046,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5491,10 +5855,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.13730376958847046,
+        "card_margin": 0.25927817821502686
       }
     }
   },
@@ -5509,7 +5873,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8267611861228943,
       "gap": -0.06204622983932495,
@@ -5538,6 +5902,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.761444628238678,
         "EMPTY_FIXTURE_CROOP": 0.2895108461380005
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.8888074159622192,
+      "winning_gap": 0.06204622983932495,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5549,10 +5917,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.06204622983932495,
+        "card_margin": 0.11101847887039185
       }
     }
   },
@@ -5599,6 +5967,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8240092992782593,
         "EMPTY_FIXTURE_CROOP": 0.2864556312561035
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9436981081962585,
+      "winning_gap": 0.10808742046356201,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5610,10 +5982,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10808742046356201,
+        "card_margin": 0.2061353325843811
       }
     }
   },
@@ -5660,6 +6032,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.827401876449585,
         "EMPTY_FIXTURE_CROOP": 0.3351631760597229
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9620071649551392,
+      "winning_gap": 0.10757189989089966,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5671,10 +6047,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10757189989089966,
+        "card_margin": 0.16574430465698242
       }
     }
   },
@@ -5689,7 +6065,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.783206045627594,
       "gap": -0.10587942600250244,
@@ -5718,6 +6094,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.6715595126152039,
         "EMPTY_FIXTURE_CROOP": 0.35381007194519043
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.8890854716300964,
+      "winning_gap": 0.10587942600250244,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5729,10 +6109,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.10587942600250244,
+        "card_margin": 0.17785531282424927
       }
     }
   },
@@ -5779,6 +6159,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8210089802742004,
         "EMPTY_FIXTURE_CROOP": 0.3240542411804199
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9508482217788696,
+      "winning_gap": 0.11158514022827148,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5790,10 +6174,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11158514022827148,
+        "card_margin": 0.1496894359588623
       }
     }
   },
@@ -5808,7 +6192,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8153426051139832,
       "gap": -0.12662118673324585,
@@ -5838,6 +6222,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.941963791847229,
         "EMPTY_FIXTURE_CROOP": 0.324832022190094
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.941963791847229,
+      "winning_gap": 0.12662118673324585,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (4).png",
       "angle_deg": -1.0,
       "class_angles_deg": {
@@ -5849,10 +6237,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.06858384609222412,
+        "card_margin": 0.013710260391235352
       }
     }
   },
@@ -5899,6 +6287,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8164404630661011,
         "EMPTY_FIXTURE_CROOP": 0.2932809293270111
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9650377035140991,
+      "winning_gap": 0.12601613998413086,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5910,10 +6302,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12601613998413086,
+        "card_margin": 0.17387276887893677
       }
     }
   },
@@ -5928,7 +6320,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8458335399627686,
       "gap": -0.030697941780090332,
@@ -5957,6 +6349,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7552366852760315,
         "EMPTY_FIXTURE_CROOP": 0.23091480135917664
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.8765314817428589,
+      "winning_gap": 0.030697941780090332,
+      "diagnostic_code": null,
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -5968,10 +6364,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.030697941780090332,
+        "card_margin": 0.12456810474395752
       }
     }
   },
@@ -6017,6 +6413,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.3231446146965027,
         "EMPTY_FIXTURE_CROOP": 0.9565234780311584
       },
+      "winning_state": "EMPTY_FIXTURE_CROOP",
+      "winning_score": 0.9565234780311584,
+      "winning_gap": 0.588846743106842,
+      "diagnostic_code": "PRODUCT_MISSING",
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -6028,10 +6428,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.0692794919013977,
+        "card_margin": -0.003755509853363037
       }
     }
   },
@@ -6078,6 +6478,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8243379592895508,
         "EMPTY_FIXTURE_CROOP": 0.3326279819011688
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9679996371269226,
+      "winning_gap": 0.11768752336502075,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6089,10 +6493,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11768752336502075,
+        "card_margin": 0.1730942726135254
       }
     }
   },
@@ -6107,7 +6511,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8138564229011536,
       "gap": -0.13157927989959717,
@@ -6137,6 +6541,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9454357028007507,
         "EMPTY_FIXTURE_CROOP": 0.2850799262523651
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9454357028007507,
+      "winning_gap": 0.13157927989959717,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6148,10 +6556,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.06562542915344238,
+        "card_margin": 0.0036298036575317383
       }
     }
   },
@@ -6198,6 +6606,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8149995803833008,
         "EMPTY_FIXTURE_CROOP": 0.2925352454185486
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9314969778060913,
+      "winning_gap": 0.07780367136001587,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6209,10 +6621,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.07780367136001587,
+        "card_margin": 0.15548932552337646
       }
     }
   },
@@ -6259,6 +6671,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8416721224784851,
         "EMPTY_FIXTURE_CROOP": 0.33132338523864746
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.985227644443512,
+      "winning_gap": 0.12522274255752563,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6270,10 +6686,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12522274255752563,
+        "card_margin": 0.2040216326713562
       }
     }
   },
@@ -6320,6 +6736,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8442251682281494,
         "EMPTY_FIXTURE_CROOP": 0.30138495564460754
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9549852013587952,
+      "winning_gap": 0.10043811798095703,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6331,10 +6751,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10043811798095703,
+        "card_margin": 0.16380679607391357
       }
     }
   },
@@ -6381,6 +6801,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8262504935264587,
         "EMPTY_FIXTURE_CROOP": 0.3127689063549042
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9612117409706116,
+      "winning_gap": 0.12252277135848999,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6392,10 +6816,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12252277135848999,
+        "card_margin": 0.1717115044593811
       }
     }
   },
@@ -6410,7 +6834,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8227286338806152,
       "gap": -0.13182568550109863,
@@ -6439,6 +6863,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7543888688087463,
         "EMPTY_FIXTURE_CROOP": 0.27458828687667847
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9545543193817139,
+      "winning_gap": 0.13182568550109863,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6450,10 +6878,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.13182568550109863,
+        "card_margin": 0.16278672218322754
       }
     }
   },
@@ -6500,6 +6928,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7752817273139954,
         "EMPTY_FIXTURE_CROOP": 0.22572071850299835
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9604377150535583,
+      "winning_gap": 0.12586849927902222,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6511,10 +6943,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12586849927902222,
+        "card_margin": 0.1925254464149475
       }
     }
   },
@@ -6561,6 +6993,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8267825841903687,
         "EMPTY_FIXTURE_CROOP": 0.279910147190094
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9426666498184204,
+      "winning_gap": 0.07002753019332886,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6572,10 +7008,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.07002753019332886,
+        "card_margin": 0.13852310180664062
       }
     }
   },
@@ -6622,6 +7058,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8165706396102905,
         "EMPTY_FIXTURE_CROOP": 0.3427635431289673
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.95363450050354,
+      "winning_gap": 0.10997259616851807,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6633,10 +7073,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10997259616851807,
+        "card_margin": 0.1784456968307495
       }
     }
   },
@@ -6683,6 +7123,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7746938467025757,
         "EMPTY_FIXTURE_CROOP": 0.28712353110313416
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9574480652809143,
+      "winning_gap": 0.12779748439788818,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6694,10 +7138,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12779748439788818,
+        "card_margin": 0.20127934217453003
       }
     }
   },
@@ -6712,7 +7156,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8210788369178772,
       "gap": -0.11228793859481812,
@@ -6741,6 +7185,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.73443204164505,
         "EMPTY_FIXTURE_CROOP": 0.2852603793144226
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9333667755126953,
+      "winning_gap": 0.11228793859481812,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6752,10 +7200,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.11228793859481812,
+        "card_margin": 0.14692938327789307
       }
     }
   },
@@ -6802,6 +7250,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8093273043632507,
         "EMPTY_FIXTURE_CROOP": 0.314567893743515
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9640758037567139,
+      "winning_gap": 0.10513949394226074,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6813,10 +7265,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10513949394226074,
+        "card_margin": 0.15054404735565186
       }
     }
   },
@@ -6863,6 +7315,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8376298546791077,
         "EMPTY_FIXTURE_CROOP": 0.2566653788089752
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9547977447509766,
+      "winning_gap": 0.10061138868331909,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6874,10 +7330,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10061138868331909,
+        "card_margin": 0.1536015272140503
       }
     }
   },
@@ -6924,6 +7380,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7834323048591614,
         "EMPTY_FIXTURE_CROOP": 0.2770329415798187
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9480751156806946,
+      "winning_gap": 0.12310874462127686,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6935,10 +7395,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12310874462127686,
+        "card_margin": 0.15892374515533447
       }
     }
   },
@@ -6985,6 +7445,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8346211910247803,
         "EMPTY_FIXTURE_CROOP": 0.2738426625728607
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9552952647209167,
+      "winning_gap": 0.07916092872619629,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -6996,10 +7460,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.07916092872619629,
+        "card_margin": 0.14294469356536865
       }
     }
   },
@@ -7046,6 +7510,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8201746344566345,
         "EMPTY_FIXTURE_CROOP": 0.28497985005378723
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9605307579040527,
+      "winning_gap": 0.10427123308181763,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7057,10 +7525,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10427123308181763,
+        "card_margin": 0.1622139811515808
       }
     }
   },
@@ -7107,6 +7575,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8254424929618835,
         "EMPTY_FIXTURE_CROOP": 0.23836229741573334
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9645060300827026,
+      "winning_gap": 0.10039013624191284,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7118,10 +7590,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10039013624191284,
+        "card_margin": 0.16941988468170166
       }
     }
   },
@@ -7136,7 +7608,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8162568211555481,
       "gap": -0.11481159925460815,
@@ -7165,6 +7637,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.6728816628456116,
         "EMPTY_FIXTURE_CROOP": 0.2875964343547821
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9310684204101562,
+      "winning_gap": 0.11481159925460815,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7176,10 +7652,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.11481159925460815,
+        "card_margin": 0.24378657341003418
       }
     }
   },
@@ -7194,7 +7670,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8247995376586914,
       "gap": -0.1391223669052124,
@@ -7223,6 +7699,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7260724902153015,
         "EMPTY_FIXTURE_CROOP": 0.27575284242630005
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9639219045639038,
+      "winning_gap": 0.1391223669052124,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7234,10 +7714,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.1391223669052124,
+        "card_margin": 0.1708168387413025
       }
     }
   },
@@ -7252,7 +7732,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8289617896080017,
       "gap": -0.11285364627838135,
@@ -7281,6 +7761,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7570267915725708,
         "EMPTY_FIXTURE_CROOP": 0.29731324315071106
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9418154358863831,
+      "winning_gap": 0.11285364627838135,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7292,10 +7776,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.11285364627838135,
+        "card_margin": 0.15367251634597778
       }
     }
   },
@@ -7310,7 +7794,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8154633641242981,
       "gap": -0.0817481279373169,
@@ -7339,6 +7823,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7458204030990601,
         "EMPTY_FIXTURE_CROOP": 0.25147923827171326
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.897211492061615,
+      "winning_gap": 0.0817481279373169,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7350,10 +7838,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.0817481279373169,
+        "card_margin": 0.13062959909439087
       }
     }
   },
@@ -7400,6 +7888,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8282514214515686,
         "EMPTY_FIXTURE_CROOP": 0.3009897470474243
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9513160586357117,
+      "winning_gap": 0.09357196092605591,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7411,10 +7903,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09357196092605591,
+        "card_margin": 0.1333436369895935
       }
     }
   },
@@ -7429,7 +7921,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8419064283370972,
       "gap": -0.0633697509765625,
@@ -7458,6 +7950,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7446416020393372,
         "EMPTY_FIXTURE_CROOP": 0.24667096138000488
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9052761793136597,
+      "winning_gap": 0.0633697509765625,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7469,10 +7965,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.0633697509765625,
+        "card_margin": 0.13215690851211548
       }
     }
   },
@@ -7519,6 +8015,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8280249834060669,
         "EMPTY_FIXTURE_CROOP": 0.33345827460289
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9618749022483826,
+      "winning_gap": 0.12547075748443604,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7530,10 +8030,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12547075748443604,
+        "card_margin": 0.15809035301208496
       }
     }
   },
@@ -7580,6 +8080,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8305469155311584,
         "EMPTY_FIXTURE_CROOP": 0.27458634972572327
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9540378451347351,
+      "winning_gap": 0.11004447937011719,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7591,10 +8095,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11004447937011719,
+        "card_margin": 0.1464504599571228
       }
     }
   },
@@ -7641,6 +8145,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7424317598342896,
         "EMPTY_FIXTURE_CROOP": 0.27512413263320923
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.947529137134552,
+      "winning_gap": 0.17765891551971436,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7652,10 +8160,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.17765891551971436,
+        "card_margin": 0.22298270463943481
       }
     }
   },
@@ -7702,6 +8210,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8432681560516357,
         "EMPTY_FIXTURE_CROOP": 0.2858051061630249
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9557812213897705,
+      "winning_gap": 0.09660857915878296,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7713,10 +8225,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09660857915878296,
+        "card_margin": 0.15881073474884033
       }
     }
   },
@@ -7763,6 +8275,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8215981125831604,
         "EMPTY_FIXTURE_CROOP": 0.3136425316333771
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9417689442634583,
+      "winning_gap": 0.059894859790802,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7774,10 +8290,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.059894859790802,
+        "card_margin": 0.14289522171020508
       }
     }
   },
@@ -7824,6 +8340,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.822528600692749,
         "EMPTY_FIXTURE_CROOP": 0.24811173975467682
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9734101891517639,
+      "winning_gap": 0.11960399150848389,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7835,10 +8355,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11960399150848389,
+        "card_margin": 0.1789489984512329
       }
     }
   },
@@ -7885,6 +8405,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8391290307044983,
         "EMPTY_FIXTURE_CROOP": 0.252202570438385
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9355304837226868,
+      "winning_gap": 0.05568188428878784,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7896,10 +8420,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.05568188428878784,
+        "card_margin": 0.15896403789520264
       }
     }
   },
@@ -7946,6 +8470,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8298501968383789,
         "EMPTY_FIXTURE_CROOP": 0.30145615339279175
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9643743634223938,
+      "winning_gap": 0.12990111112594604,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -7957,10 +8485,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12990111112594604,
+        "card_margin": 0.15416353940963745
       }
     }
   },
@@ -8007,6 +8535,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8473093509674072,
         "EMPTY_FIXTURE_CROOP": 0.33401474356651306
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9717817306518555,
+      "winning_gap": 0.10440373420715332,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8018,10 +8550,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10440373420715332,
+        "card_margin": 0.1511530876159668
       }
     }
   },
@@ -8036,7 +8568,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8922817707061768,
       "gap": -0.0004565715789794922,
@@ -8065,6 +8597,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.783528208732605,
         "EMPTY_FIXTURE_CROOP": 0.3018997609615326
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.8927383422851562,
+      "winning_gap": 0.0004565715789794922,
+      "diagnostic_code": null,
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8076,10 +8612,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.0004565715789794922,
+        "card_margin": 0.1464189887046814
       }
     }
   },
@@ -8126,6 +8662,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7626374363899231,
         "EMPTY_FIXTURE_CROOP": 0.29540321230888367
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9155504107475281,
+      "winning_gap": 0.13573145866394043,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8137,10 +8677,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13573145866394043,
+        "card_margin": 0.16303753852844238
       }
     }
   },
@@ -8187,6 +8727,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8367491960525513,
         "EMPTY_FIXTURE_CROOP": 0.3057447075843811
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9466709494590759,
+      "winning_gap": 0.0724826455116272,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8198,10 +8742,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.0724826455116272,
+        "card_margin": 0.14337962865829468
       }
     }
   },
@@ -8248,6 +8792,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8232136368751526,
         "EMPTY_FIXTURE_CROOP": 0.2593827545642853
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9632964730262756,
+      "winning_gap": 0.11114799976348877,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8259,10 +8807,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11114799976348877,
+        "card_margin": 0.16432130336761475
       }
     }
   },
@@ -8277,7 +8825,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8307498097419739,
       "gap": -0.12940263748168945,
@@ -8307,6 +8855,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9601524472236633,
         "EMPTY_FIXTURE_CROOP": 0.2797454297542572
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9601524472236633,
+      "winning_gap": 0.12940263748168945,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8318,10 +8870,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.09159255027770996,
+        "card_margin": 0.019979238510131836
       }
     }
   },
@@ -8368,6 +8920,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8275651931762695,
         "EMPTY_FIXTURE_CROOP": 0.31184694170951843
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9561324715614319,
+      "winning_gap": 0.08308809995651245,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8379,10 +8935,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08308809995651245,
+        "card_margin": 0.1574607491493225
       }
     }
   },
@@ -8429,6 +8985,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8170886635780334,
         "EMPTY_FIXTURE_CROOP": 0.3423854410648346
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9067996740341187,
+      "winning_gap": 0.05614149570465088,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8440,10 +9000,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.05614149570465088,
+        "card_margin": 0.16100484132766724
       }
     }
   },
@@ -8458,7 +9018,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8786854147911072,
       "gap": 0.003326594829559326,
@@ -8487,6 +9047,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7598655223846436,
         "EMPTY_FIXTURE_CROOP": 0.3496067523956299
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.8786854147911072,
+      "winning_gap": 0.003326594829559326,
+      "diagnostic_code": null,
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8498,10 +9062,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": 0.003326594829559326,
+        "card_margin": 0.14972984790802002
       }
     }
   },
@@ -8548,6 +9112,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8297294974327087,
         "EMPTY_FIXTURE_CROOP": 0.25440728664398193
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9583187103271484,
+      "winning_gap": 0.11213535070419312,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8559,10 +9127,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11213535070419312,
+        "card_margin": 0.1494404673576355
       }
     }
   },
@@ -8609,6 +9177,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.832912027835846,
         "EMPTY_FIXTURE_CROOP": 0.3442942202091217
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9610771536827087,
+      "winning_gap": 0.09093767404556274,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8620,10 +9192,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09093767404556274,
+        "card_margin": 0.17336899042129517
       }
     }
   },
@@ -8670,6 +9242,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8108059763908386,
         "EMPTY_FIXTURE_CROOP": 0.2817172408103943
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9212615489959717,
+      "winning_gap": 0.050415754318237305,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8681,10 +9257,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.050415754318237305,
+        "card_margin": 0.12353783845901489
       }
     }
   },
@@ -8731,6 +9307,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8208554983139038,
         "EMPTY_FIXTURE_CROOP": 0.2761479914188385
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9700595736503601,
+      "winning_gap": 0.12860989570617676,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8742,10 +9322,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12860989570617676,
+        "card_margin": 0.17212402820587158
       }
     }
   },
@@ -8792,6 +9372,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8326215147972107,
         "EMPTY_FIXTURE_CROOP": 0.30483531951904297
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9554546475410461,
+      "winning_gap": 0.10037678480148315,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8803,10 +9387,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10037678480148315,
+        "card_margin": 0.13951921463012695
       }
     }
   },
@@ -8853,6 +9437,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8323509097099304,
         "EMPTY_FIXTURE_CROOP": 0.2769976258277893
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9603890776634216,
+      "winning_gap": 0.09718388319015503,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8864,10 +9452,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09718388319015503,
+        "card_margin": 0.1534520387649536
       }
     }
   },
@@ -8914,6 +9502,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8327050805091858,
         "EMPTY_FIXTURE_CROOP": 0.36501559615135193
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9552879929542542,
+      "winning_gap": 0.10844302177429199,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8925,10 +9517,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10844302177429199,
+        "card_margin": 0.14857107400894165
       }
     }
   },
@@ -8975,6 +9567,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8178433775901794,
         "EMPTY_FIXTURE_CROOP": 0.28516435623168945
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9545836448669434,
+      "winning_gap": 0.09658575057983398,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -8986,10 +9582,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09658575057983398,
+        "card_margin": 0.14823156595230103
       }
     }
   },
@@ -9036,6 +9632,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8472945094108582,
         "EMPTY_FIXTURE_CROOP": 0.2984579801559448
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9552962183952332,
+      "winning_gap": 0.09652930498123169,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9047,10 +9647,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09652930498123169,
+        "card_margin": 0.15735942125320435
       }
     }
   },
@@ -9097,6 +9697,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8235941529273987,
         "EMPTY_FIXTURE_CROOP": 0.27498918771743774
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9678371548652649,
+      "winning_gap": 0.11502569913864136,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9108,10 +9712,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11502569913864136,
+        "card_margin": 0.15195411443710327
       }
     }
   },
@@ -9158,6 +9762,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8338946104049683,
         "EMPTY_FIXTURE_CROOP": 0.32438600063323975
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9536919593811035,
+      "winning_gap": 0.09565311670303345,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9169,10 +9777,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09565311670303345,
+        "card_margin": 0.15658855438232422
       }
     }
   },
@@ -9219,6 +9827,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8365259766578674,
         "EMPTY_FIXTURE_CROOP": 0.25189903378486633
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9426664710044861,
+      "winning_gap": 0.08154422044754028,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9230,10 +9842,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08154422044754028,
+        "card_margin": 0.13491672277450562
       }
     }
   },
@@ -9248,7 +9860,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8172878623008728,
       "gap": -0.13424742221832275,
@@ -9278,6 +9890,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9515352845191956,
         "EMPTY_FIXTURE_CROOP": 0.31173160672187805
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9515352845191956,
+      "winning_gap": 0.13424742221832275,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9289,10 +9905,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.09313297271728516,
+        "card_margin": 0.018670201301574707
       }
     }
   },
@@ -9339,6 +9955,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8189120292663574,
         "EMPTY_FIXTURE_CROOP": 0.2708078920841217
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9512828588485718,
+      "winning_gap": 0.09655225276947021,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9350,10 +9970,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09655225276947021,
+        "card_margin": 0.15898269414901733
       }
     }
   },
@@ -9400,6 +10020,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8277047276496887,
         "EMPTY_FIXTURE_CROOP": 0.2836993634700775
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.96543949842453,
+      "winning_gap": 0.11343878507614136,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9411,10 +10035,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11343878507614136,
+        "card_margin": 0.1671593189239502
       }
     }
   },
@@ -9461,6 +10085,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.816250741481781,
         "EMPTY_FIXTURE_CROOP": 0.3118732273578644
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9762113094329834,
+      "winning_gap": 0.12775754928588867,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9472,10 +10100,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12775754928588867,
+        "card_margin": 0.1827264428138733
       }
     }
   },
@@ -9522,6 +10150,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8247236013412476,
         "EMPTY_FIXTURE_CROOP": 0.29926469922065735
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9687667489051819,
+      "winning_gap": 0.1198473572731018,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9533,10 +10165,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1198473572731018,
+        "card_margin": 0.1906813383102417
       }
     }
   },
@@ -9583,6 +10215,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8126270771026611,
         "EMPTY_FIXTURE_CROOP": 0.28847137093544006
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9531835317611694,
+      "winning_gap": 0.1109965443611145,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9594,10 +10230,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1109965443611145,
+        "card_margin": 0.15707576274871826
       }
     }
   },
@@ -9644,6 +10280,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.825133740901947,
         "EMPTY_FIXTURE_CROOP": 0.28530073165893555
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9432922601699829,
+      "winning_gap": 0.09981834888458252,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9655,10 +10295,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09981834888458252,
+        "card_margin": 0.13970011472702026
       }
     }
   },
@@ -9705,6 +10345,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8344182968139648,
         "EMPTY_FIXTURE_CROOP": 0.2626606822013855
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9631434679031372,
+      "winning_gap": 0.11854809522628784,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9716,10 +10360,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11854809522628784,
+        "card_margin": 0.14955705404281616
       }
     }
   },
@@ -9766,6 +10410,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8080163598060608,
         "EMPTY_FIXTURE_CROOP": 0.3031690716743469
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9622499346733093,
+      "winning_gap": 0.1089295744895935,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -9777,10 +10425,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1089295744895935,
+        "card_margin": 0.1636776328086853
       }
     }
   },
@@ -9827,6 +10475,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.83006751537323,
         "EMPTY_FIXTURE_CROOP": 0.29972779750823975
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9416921734809875,
+      "winning_gap": 0.08736813068389893,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9838,10 +10490,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08736813068389893,
+        "card_margin": 0.14803147315979004
       }
     }
   },
@@ -9888,6 +10540,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8376010656356812,
         "EMPTY_FIXTURE_CROOP": 0.2588348388671875
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9480558037757874,
+      "winning_gap": 0.08990621566772461,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9899,10 +10555,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08990621566772461,
+        "card_margin": 0.1604958176612854
       }
     }
   },
@@ -9949,6 +10605,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8276496529579163,
         "EMPTY_FIXTURE_CROOP": 0.2836255133152008
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9542756676673889,
+      "winning_gap": 0.1018296480178833,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -9960,10 +10620,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1018296480178833,
+        "card_margin": 0.15075725317001343
       }
     }
   },
@@ -10010,6 +10670,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8237676024436951,
         "EMPTY_FIXTURE_CROOP": 0.31947556138038635
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9703050255775452,
+      "winning_gap": 0.11101078987121582,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10021,10 +10685,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11101078987121582,
+        "card_margin": 0.17146611213684082
       }
     }
   },
@@ -10039,7 +10703,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8301904201507568,
       "gap": -0.10316181182861328,
@@ -10068,6 +10732,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7288931012153625,
         "EMPTY_FIXTURE_CROOP": 0.2788293659687042
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9333522319793701,
+      "winning_gap": 0.10316181182861328,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10079,10 +10747,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.10316181182861328,
+        "card_margin": 0.2033361792564392
       }
     }
   },
@@ -10097,7 +10765,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8378633260726929,
       "gap": -0.09326392412185669,
@@ -10127,6 +10795,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9311272501945496,
         "EMPTY_FIXTURE_CROOP": 0.29968318343162537
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9311272501945496,
+      "winning_gap": 0.09326392412185669,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10138,10 +10810,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.08664965629577637,
+        "card_margin": 0.044836342334747314
       }
     }
   },
@@ -10188,6 +10860,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8221787214279175,
         "EMPTY_FIXTURE_CROOP": 0.30705657601356506
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9446094036102295,
+      "winning_gap": 0.10260939598083496,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10199,10 +10875,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10260939598083496,
+        "card_margin": 0.12874895334243774
       }
     }
   },
@@ -10249,6 +10925,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8139325380325317,
         "EMPTY_FIXTURE_CROOP": 0.3595043420791626
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9638335704803467,
+      "winning_gap": 0.10722851753234863,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10260,10 +10940,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10722851753234863,
+        "card_margin": 0.17247164249420166
       }
     }
   },
@@ -10310,6 +10990,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.816352367401123,
         "EMPTY_FIXTURE_CROOP": 0.290575236082077
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9774011373519897,
+      "winning_gap": 0.12307906150817871,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10321,10 +11005,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12307906150817871,
+        "card_margin": 0.17109262943267822
       }
     }
   },
@@ -10371,6 +11055,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7893028259277344,
         "EMPTY_FIXTURE_CROOP": 0.23828403651714325
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9471627473831177,
+      "winning_gap": 0.1469394564628601,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10382,10 +11070,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1469394564628601,
+        "card_margin": 0.1512346863746643
       }
     }
   },
@@ -10432,6 +11120,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8238962292671204,
         "EMPTY_FIXTURE_CROOP": 0.27881333231925964
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9773461818695068,
+      "winning_gap": 0.13571065664291382,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10443,10 +11135,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13571065664291382,
+        "card_margin": 0.17424780130386353
       }
     }
   },
@@ -10493,6 +11185,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8335167765617371,
         "EMPTY_FIXTURE_CROOP": 0.2585124969482422
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9521615505218506,
+      "winning_gap": 0.092629075050354,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10504,10 +11200,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.092629075050354,
+        "card_margin": 0.1481826901435852
       }
     }
   },
@@ -10554,6 +11250,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8203445672988892,
         "EMPTY_FIXTURE_CROOP": 0.28250399231910706
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9454920887947083,
+      "winning_gap": 0.09476470947265625,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10565,10 +11265,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09476470947265625,
+        "card_margin": 0.1326466202735901
       }
     }
   },
@@ -10615,6 +11315,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.832122266292572,
         "EMPTY_FIXTURE_CROOP": 0.29611095786094666
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.962883710861206,
+      "winning_gap": 0.11477255821228027,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10626,10 +11330,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11477255821228027,
+        "card_margin": 0.16566157341003418
       }
     }
   },
@@ -10676,6 +11380,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8292797207832336,
         "EMPTY_FIXTURE_CROOP": 0.2772791385650635
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9630045294761658,
+      "winning_gap": 0.11387401819229126,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10687,10 +11395,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11387401819229126,
+        "card_margin": 0.1486772894859314
       }
     }
   },
@@ -10737,6 +11445,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8300096988677979,
         "EMPTY_FIXTURE_CROOP": 0.2970530390739441
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9423555731773376,
+      "winning_gap": 0.10832273960113525,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10748,10 +11460,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10832273960113525,
+        "card_margin": 0.13092225790023804
       }
     }
   },
@@ -10798,6 +11510,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8043047785758972,
         "EMPTY_FIXTURE_CROOP": 0.2903015911579132
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9302188158035278,
+      "winning_gap": 0.06779664754867554,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10809,10 +11525,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.06779664754867554,
+        "card_margin": 0.1653926968574524
       }
     }
   },
@@ -10859,6 +11575,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8130886554718018,
         "EMPTY_FIXTURE_CROOP": 0.29153430461883545
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9492969512939453,
+      "winning_gap": 0.08649575710296631,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10870,10 +11590,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08649575710296631,
+        "card_margin": 0.14266681671142578
       }
     }
   },
@@ -10920,6 +11640,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8259540796279907,
         "EMPTY_FIXTURE_CROOP": 0.29571932554244995
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9639812707901001,
+      "winning_gap": 0.09814614057540894,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10931,10 +11655,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09814614057540894,
+        "card_margin": 0.15259993076324463
       }
     }
   },
@@ -10981,6 +11705,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.836664080619812,
         "EMPTY_FIXTURE_CROOP": 0.3233606815338135
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9353359341621399,
+      "winning_gap": 0.09867185354232788,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -10992,10 +11720,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09880286455154419,
+        "card_margin": 0.12802183628082275
       }
     }
   },
@@ -11042,6 +11770,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8300061821937561,
         "EMPTY_FIXTURE_CROOP": 0.2816443145275116
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9571663737297058,
+      "winning_gap": 0.11916124820709229,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11053,10 +11785,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11916124820709229,
+        "card_margin": 0.16365188360214233
       }
     }
   },
@@ -11103,6 +11835,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.845743715763092,
         "EMPTY_FIXTURE_CROOP": 0.2969573140144348
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9666698575019836,
+      "winning_gap": 0.1209261417388916,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11114,10 +11850,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12169843912124634,
+        "card_margin": 0.16446173191070557
       }
     }
   },
@@ -11164,6 +11900,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8246997594833374,
         "EMPTY_FIXTURE_CROOP": 0.29973703622817993
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9592705368995667,
+      "winning_gap": 0.12185198068618774,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11175,10 +11915,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12185198068618774,
+        "card_margin": 0.15331381559371948
       }
     }
   },
@@ -11225,6 +11965,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8191105723381042,
         "EMPTY_FIXTURE_CROOP": 0.3298896253108978
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9638620615005493,
+      "winning_gap": 0.0971556305885315,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11236,10 +11980,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.0971556305885315,
+        "card_margin": 0.1593189239501953
       }
     }
   },
@@ -11283,6 +12027,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9177579283714294,
         "EMPTY_FIXTURE_CROOP": 0.2542020380496979
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9177579283714294,
+      "winning_gap": 0.05897921323776245,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11294,10 +12042,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09243124723434448,
+        "card_margin": 0.08222764730453491
       }
     }
   },
@@ -11344,6 +12092,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8266233205795288,
         "EMPTY_FIXTURE_CROOP": 0.28019261360168457
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9602738618850708,
+      "winning_gap": 0.11541807651519775,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11355,10 +12107,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11541807651519775,
+        "card_margin": 0.15276634693145752
       }
     }
   },
@@ -11405,6 +12157,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8357149958610535,
         "EMPTY_FIXTURE_CROOP": 0.31236913800239563
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9480224251747131,
+      "winning_gap": 0.09116315841674805,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11416,10 +12172,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09116315841674805,
+        "card_margin": 0.12943267822265625
       }
     }
   },
@@ -11466,6 +12222,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.838698148727417,
         "EMPTY_FIXTURE_CROOP": 0.25481393933296204
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9568215608596802,
+      "winning_gap": 0.07197129726409912,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11477,10 +12237,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.07197129726409912,
+        "card_margin": 0.1629800796508789
       }
     }
   },
@@ -11527,6 +12287,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8279424905776978,
         "EMPTY_FIXTURE_CROOP": 0.2827155590057373
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9443020224571228,
+      "winning_gap": 0.08270108699798584,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11538,10 +12302,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.08270108699798584,
+        "card_margin": 0.13343912363052368
       }
     }
   },
@@ -11588,6 +12352,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8009434938430786,
         "EMPTY_FIXTURE_CROOP": 0.27796611189842224
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9435670971870422,
+      "winning_gap": 0.1317015290260315,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11599,10 +12367,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1317015290260315,
+        "card_margin": 0.14764410257339478
       }
     }
   },
@@ -11649,6 +12417,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8315169811248779,
         "EMPTY_FIXTURE_CROOP": 0.2341296523809433
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9578679800033569,
+      "winning_gap": 0.10616123676300049,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11660,10 +12432,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10616123676300049,
+        "card_margin": 0.1401922106742859
       }
     }
   },
@@ -11678,7 +12450,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8578813076019287,
       "gap": 0.03198498487472534,
@@ -11707,6 +12479,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7495212554931641,
         "EMPTY_FIXTURE_CROOP": 0.2614908516407013
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.8578813076019287,
+      "winning_gap": 0.03198498487472534,
+      "diagnostic_code": null,
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11718,10 +12494,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": 0.03198498487472534,
+        "card_margin": 0.121066153049469
       }
     }
   },
@@ -11768,6 +12544,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8339958190917969,
         "EMPTY_FIXTURE_CROOP": 0.3397102653980255
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9645931124687195,
+      "winning_gap": 0.1305972933769226,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11779,10 +12559,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13364815711975098,
+        "card_margin": 0.14226257801055908
       }
     }
   },
@@ -11829,6 +12609,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8440886735916138,
         "EMPTY_FIXTURE_CROOP": 0.2830886244773865
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9644368290901184,
+      "winning_gap": 0.12018477916717529,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11840,10 +12624,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12018477916717529,
+        "card_margin": 0.1650431752204895
       }
     }
   },
@@ -11890,6 +12674,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8218873143196106,
         "EMPTY_FIXTURE_CROOP": 0.28908899426460266
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9539704918861389,
+      "winning_gap": 0.11882591247558594,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11901,10 +12689,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11882591247558594,
+        "card_margin": 0.13657140731811523
       }
     }
   },
@@ -11951,6 +12739,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8144770860671997,
         "EMPTY_FIXTURE_CROOP": 0.2851021885871887
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.950794517993927,
+      "winning_gap": 0.1061626672744751,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (6).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -11962,10 +12754,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1061626672744751,
+        "card_margin": 0.13913553953170776
       }
     }
   },
@@ -12012,6 +12804,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8162091970443726,
         "EMPTY_FIXTURE_CROOP": 0.26726752519607544
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9554203152656555,
+      "winning_gap": 0.09216564893722534,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12023,10 +12819,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09216564893722534,
+        "card_margin": 0.12467145919799805
       }
     }
   },
@@ -12073,6 +12869,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.836164116859436,
         "EMPTY_FIXTURE_CROOP": 0.31801190972328186
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9550011157989502,
+      "winning_gap": 0.0951775312423706,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12084,10 +12884,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.0951775312423706,
+        "card_margin": 0.14774423837661743
       }
     }
   },
@@ -12134,6 +12934,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8415704965591431,
         "EMPTY_FIXTURE_CROOP": 0.27063024044036865
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9623394012451172,
+      "winning_gap": 0.09728211164474487,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12145,10 +12949,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09728211164474487,
+        "card_margin": 0.16185390949249268
       }
     }
   },
@@ -12195,6 +12999,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8244494795799255,
         "EMPTY_FIXTURE_CROOP": 0.26751458644866943
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9647971391677856,
+      "winning_gap": 0.13018399477005005,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12206,10 +13014,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13018399477005005,
+        "card_margin": 0.15988165140151978
       }
     }
   },
@@ -12256,6 +13064,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8012200593948364,
         "EMPTY_FIXTURE_CROOP": 0.29884520173072815
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9629243612289429,
+      "winning_gap": 0.1303808093070984,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12267,10 +13079,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1303808093070984,
+        "card_margin": 0.1692183017730713
       }
     }
   },
@@ -12317,6 +13129,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8147441744804382,
         "EMPTY_FIXTURE_CROOP": 0.29336804151535034
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9612618088722229,
+      "winning_gap": 0.1023627519607544,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12328,10 +13144,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1023627519607544,
+        "card_margin": 0.15619546175003052
       }
     }
   },
@@ -12378,6 +13194,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7913923859596252,
         "EMPTY_FIXTURE_CROOP": 0.28227585554122925
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.96470046043396,
+      "winning_gap": 0.14642268419265747,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12389,10 +13209,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.14642268419265747,
+        "card_margin": 0.2014898657798767
       }
     }
   },
@@ -12439,6 +13259,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8402028679847717,
         "EMPTY_FIXTURE_CROOP": 0.2735392153263092
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9580293893814087,
+      "winning_gap": 0.0936327576637268,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12450,10 +13274,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.0936327576637268,
+        "card_margin": 0.15974301099777222
       }
     }
   },
@@ -12500,6 +13324,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7826648354530334,
         "EMPTY_FIXTURE_CROOP": 0.27856355905532837
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9847795367240906,
+      "winning_gap": 0.1715894341468811,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12511,10 +13339,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.1715894341468811,
+        "card_margin": 0.20355206727981567
       }
     }
   },
@@ -12561,6 +13389,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8094990849494934,
         "EMPTY_FIXTURE_CROOP": 0.3186258375644684
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9743968844413757,
+      "winning_gap": 0.14160704612731934,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12572,10 +13404,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.14160704612731934,
+        "card_margin": 0.17763221263885498
       }
     }
   },
@@ -12590,7 +13422,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "card_missing_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8376418352127075,
       "gap": -0.11750853061676025,
@@ -12620,6 +13452,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.9551503658294678,
         "EMPTY_FIXTURE_CROOP": 0.2603219151496887
       },
+      "winning_state": "50_CARD_NOT_FULLY_INSERTED",
+      "winning_score": 0.9551503658294678,
+      "winning_gap": 0.11750853061676025,
+      "diagnostic_code": "MCIO_NOT_FULLY_INSERTED",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12631,10 +13467,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.08501839637756348,
+        "card_margin": 0.02438986301422119
       }
     }
   },
@@ -12681,6 +13517,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8264791369438171,
         "EMPTY_FIXTURE_CROOP": 0.2950159013271332
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9610319137573242,
+      "winning_gap": 0.12633001804351807,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12692,10 +13532,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.12633001804351807,
+        "card_margin": 0.15684431791305542
       }
     }
   },
@@ -12742,6 +13582,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8145418167114258,
         "EMPTY_FIXTURE_CROOP": 0.29096394777297974
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9618464708328247,
+      "winning_gap": 0.11728537082672119,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12753,10 +13597,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11728537082672119,
+        "card_margin": 0.16796350479125977
       }
     }
   },
@@ -12803,6 +13647,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8071911931037903,
         "EMPTY_FIXTURE_CROOP": 0.2940605580806732
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9576614499092102,
+      "winning_gap": 0.14427316188812256,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12814,10 +13662,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.14427316188812256,
+        "card_margin": 0.1671958565711975
       }
     }
   },
@@ -12864,6 +13712,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8450329899787903,
         "EMPTY_FIXTURE_CROOP": 0.3710617423057556
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9423760771751404,
+      "winning_gap": 0.0973430871963501,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12875,10 +13727,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10039710998535156,
+        "card_margin": 0.1162099838256836
       }
     }
   },
@@ -12925,6 +13777,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8618359565734863,
         "EMPTY_FIXTURE_CROOP": 0.2905990183353424
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9430540800094604,
+      "winning_gap": 0.08121812343597412,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12936,10 +13792,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10742634534835815,
+        "card_margin": 0.12314409017562866
       }
     }
   },
@@ -12986,6 +13842,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8162387013435364,
         "EMPTY_FIXTURE_CROOP": 0.3051471412181854
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9521767497062683,
+      "winning_gap": 0.09983700513839722,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -12997,10 +13857,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09983700513839722,
+        "card_margin": 0.13285458087921143
       }
     }
   },
@@ -13047,6 +13907,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8368682861328125,
         "EMPTY_FIXTURE_CROOP": 0.30135223269462585
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9404655694961548,
+      "winning_gap": 0.0893518328666687,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13058,10 +13922,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.0893518328666687,
+        "card_margin": 0.12908482551574707
       }
     }
   },
@@ -13076,7 +13940,7 @@
       "raw": "UNKNOWN",
       "stable": "UNKNOWN",
       "accepted": false,
-      "reason": "reject_state_or_ambiguous",
+      "reason": "cover_open_or_ambiguous",
       "best_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
       "score": 0.8505773544311523,
       "gap": -0.09230875968933105,
@@ -13105,6 +13969,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.7109096646308899,
         "EMPTY_FIXTURE_CROOP": 0.24789324402809143
       },
+      "winning_state": "50_COVER_OPEN_CARD_PRESENT_CROOP",
+      "winning_score": 0.9428861141204834,
+      "winning_gap": 0.09230875968933105,
+      "diagnostic_code": "COVER_OPEN",
       "template": "01 (4).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13116,10 +13984,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": true,
+        "cover_margin": -0.09230875968933105,
+        "card_margin": 0.2164894938468933
       }
     }
   },
@@ -13166,6 +14034,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8302317261695862,
         "EMPTY_FIXTURE_CROOP": 0.3042784333229065
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9524952173233032,
+      "winning_gap": 0.10058772563934326,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13177,10 +14049,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10058772563934326,
+        "card_margin": 0.1359872817993164
       }
     }
   },
@@ -13227,6 +14099,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8081470727920532,
         "EMPTY_FIXTURE_CROOP": 0.30044153332710266
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9637743234634399,
+      "winning_gap": 0.13729196786880493,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13238,10 +14114,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13729196786880493,
+        "card_margin": 0.16674506664276123
       }
     }
   },
@@ -13288,6 +14164,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8568861484527588,
         "EMPTY_FIXTURE_CROOP": 0.2649565041065216
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9561247229576111,
+      "winning_gap": 0.0992385745048523,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13299,10 +14179,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.10927355289459229,
+        "card_margin": 0.14249885082244873
       }
     }
   },
@@ -13349,6 +14229,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8395438194274902,
         "EMPTY_FIXTURE_CROOP": 0.25696250796318054
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9539728164672852,
+      "winning_gap": 0.09280818700790405,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13360,10 +14244,10 @@
         "EMPTY_FIXTURE_CROOP": -1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.09280818700790405,
+        "card_margin": 0.15296334028244019
       }
     }
   },
@@ -13410,6 +14294,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8221491575241089,
         "EMPTY_FIXTURE_CROOP": 0.3261360228061676
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9579640030860901,
+      "winning_gap": 0.11130821704864502,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13421,10 +14309,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.11130821704864502,
+        "card_margin": 0.14167863130569458
       }
     }
   },
@@ -13470,6 +14358,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.554326057434082,
         "EMPTY_FIXTURE_CROOP": 0.32202038168907166
       },
+      "winning_state": "50_COVER_CLOSED_CROOP",
+      "winning_score": 0.7309292554855347,
+      "winning_gap": 0.03179943561553955,
+      "diagnostic_code": null,
       "template": "01 (5).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13481,10 +14373,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": false,
+        "mcio_card_present": false,
+        "cover_margin": -0.10783857107162476,
+        "card_margin": -0.1396380066871643
       }
     }
   },
@@ -13529,6 +14421,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.3225385546684265,
         "EMPTY_FIXTURE_CROOP": 0.9553609490394592
       },
+      "winning_state": "EMPTY_FIXTURE_CROOP",
+      "winning_score": 0.9553609490394592,
+      "winning_gap": 0.5753884613513947,
+      "diagnostic_code": "PRODUCT_MISSING",
       "template": "01 (1).png",
       "angle_deg": 1.0,
       "class_angles_deg": {
@@ -13540,10 +14436,10 @@
         "EMPTY_FIXTURE_CROOP": 0.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": false,
+        "cover_margin": 0.1061689555644989,
+        "card_margin": 0.03834676742553711
       }
     }
   },
@@ -13590,6 +14486,10 @@
         "50_CARD_NOT_FULLY_INSERTED": 0.8035361766815186,
         "EMPTY_FIXTURE_CROOP": 0.31367337703704834
       },
+      "winning_state": "50_COVER_CLOSED_CARD_PRESENT_CROOP",
+      "winning_score": 0.9502986073493958,
+      "winning_gap": 0.13267403841018677,
+      "diagnostic_code": "TARGET_MATCH",
       "template": "01 (3).png",
       "angle_deg": 0.0,
       "class_angles_deg": {
@@ -13601,10 +14501,10 @@
         "EMPTY_FIXTURE_CROOP": 1.0
       },
       "conditions": {
-        "cover_closed": null,
-        "mcio_card_present": null,
-        "cover_margin": null,
-        "card_margin": null
+        "cover_closed": true,
+        "mcio_card_present": true,
+        "cover_margin": 0.13267403841018677,
+        "card_margin": 0.15295064449310303
       }
     }
   }

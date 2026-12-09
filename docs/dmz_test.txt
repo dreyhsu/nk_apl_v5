@@ -1,0 +1,54 @@
+step4:
+curl -v --connect-timeout 5 -H "Content-Type: application/json" -X POST -d '{"line":"TEST","station":"V5_AI-CAM","sn":"M0001000PI53B52D01P","EmpNo":"M031978", "mciosn":"APL505270812"}' http://10.0.28.125:8097/api/SFISAPI/Step4
+
+
+step1:
+curl -v --connect-timeout 5 -H "Content-Type: application/json" -X POST -d '{"line":"TEST","station":"V5_AI-CAM","sn":"K2V520S2PI7B46AR6D8","empNo":"M031446"}' http://10.0.28.125:8097/api/SFISAPI/Step1
+
+APL_SFIS_EMP_NO=M031446 python scripts/sfis_api_test.py --sn K2V520S1PI7B369701T --mcio-sn APL505270812 --step4-test
+
+
+curl -v --connect-timeout 5 -H "Content-Type: application/json" -X POST -d '{"line":"TEST","station":"V5_AI-CAM","sn":"M0001000PI53B261005","empNo":"M031446"}'
+
+
+K2V520S1PI7B369N5NG
+
+K2V520S1PI7B369701T
+
+SFIS business validation failed: FAIL1,Retest Rule(1A/2A/3A/4A) not found in SFIS!
+
+K2V520S2PI7B46B428R
+K2V520S2PI7B46B44BA
+K2V530S1PI7B569516W
+
+{
+    "sn": "K2V520S2PI7B46B428R",
+    "mcio_sn": "",
+    "operator": "M031446",
+    "cycle_id": "c779df46026e4d13b812db6557e3ffa1",
+    "last_error": "SFIS business validation failed: FAIL1,\"PT\" was not completed (Type=1A).",
+    "dmz_mode": "http",
+    "bypass": false
+}
+
+K2V530S1PI7B56BH2FJ
+
+systemctl status visionedge-apl.service --no-pager -l
+
+cd /var/rootdirs/opt/VisionEdge_APL
+cp visionedge-apl.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl restart visionedge-apl.service
+ 
+systemctl enable visionedge-apl.service
+systemctl is-enabled visionedge-apl.service
+
+
+ 
+To disable startup after reboot:
+systemctl disable visionedge-apl.service
+To disable startup and stop it immediately:
+systemctl disable --now visionedge-apl.service
+Verify:
+systemctl is-enabled visionedge-apl.service
+Expected output: disabled.
