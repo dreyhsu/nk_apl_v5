@@ -11,6 +11,12 @@ X right and Y down. The target defaults to the center of the TEMPLATE CROP,
 not the center of the entire mold. Override with --target-point X Y (template
 coordinates). No production workflow or camera configuration is changed.
 
+Rotation is the mapped template X-axis direction at the target point, in
+degrees relative to the template (positive clockwise in image coordinates).
+Under perspective this is a local image angle, not a 3D camera rotation.
+Alignment error is RANSAC-inlier reprojection RMSE in original-frame pixels;
+it measures feature fit, not displacement from the normal mold position.
+
 For later camera integration, construct MoldORB once and reuse detect(frame).
 """
 
@@ -90,6 +96,7 @@ class MoldORB:
                       reference_target_xy=self.target.tolist(),
                       template_keypoints=len(self.keypoints), frame_keypoints=len(keypoints),
                       good_matches=0, inliers=0, inlier_ratio=0.0,
+                      rotation_deg=None, alignment_error_px=None,
                       reprojection_rmse_px=None, homography=None)
         if descriptors is None or len(keypoints) < 2:
             return result
@@ -127,7 +134,9 @@ class MoldORB:
 
         projected = cv2.perspectiveTransform(src[keep], H)
         rmse = float(np.sqrt(np.mean(np.sum((projected - dst[keep]) ** 2, axis=2))))
-        result.update(reason="high_reprojection_error", reprojection_rmse_px=rmse)
+        result.update(reason="high_reprojection_error",
+                      reprojection_rmse_px=rmse if np.isfinite(rmse) else None,
+                      alignment_error_px=rmse if np.isfinite(rmse) else None)
         if not np.isfinite(rmse) or rmse > self.ransac_px:
             return result
 
@@ -149,7 +158,15 @@ class MoldORB:
                 or sides.min() < 8 or not (0 <= center[0] < fw and 0 <= center[1] < fh)
                 or (corners < [-fw, -fh]).any() or (corners > [2 * fw, 2 * fh]).any()):
             return result
+        # The homography Jacobian's first column is the mapped local X axis.
+        # Evaluate at the target because perspective can change angle by location.
+        q = H @ np.r_[self.target.astype(np.float64), 1.0]
+        tangent = (H[:2, 0] - (q[:2] / q[2]) * H[2, 0]) / q[2]
+        if not np.isfinite(tangent).all() or np.linalg.norm(tangent) < 1e-10:
+            return result
+        rotation = float(np.degrees(np.arctan2(tangent[1], tangent[0])))
         result.update(found=True, reason="accepted", xy=center.tolist(),
+                      rotation_deg=rotation,
                       corners=corners.tolist(), homography=H.tolist())
         return result
 
@@ -164,6 +181,11 @@ def draw_overlay(frame, result):
         point = (int(round(x)), int(round(y)))
         cv2.drawMarker(overlay, point, color, cv2.MARKER_CROSS, 26, 2)
         cv2.circle(overlay, point, 6, color, 2, cv2.LINE_AA)
+        radians = np.radians(result["rotation_deg"])
+        end = (int(round(x + 45 * np.cos(radians))),
+               int(round(y + 45 * np.sin(radians))))
+        cv2.arrowedLine(overlay, point, end, (0, 220, 255), 2,
+                        cv2.LINE_AA, tipLength=0.25)
         label = f"X={x:.1f} Y={y:.1f} px"
         location = (max(8, min(point[0] + 12, frame.shape[1] - 260)),
                     max(22, point[1] - 14))
@@ -176,9 +198,15 @@ def draw_overlay(frame, result):
         status = "NOT FOUND: " + result["reason"]
     details = (f"matches={result['good_matches']}  inliers={result['inliers']} "
                f"({result['inlier_ratio']:.0%})")
-    if result["reprojection_rmse_px"] is not None:
-        details += f"  error={result['reprojection_rmse_px']:.2f}px"
-    for index, text in enumerate((status, details)):
+    measurements = []
+    if result["rotation_deg"] is not None:
+        measurements.append(f"Rotation={result['rotation_deg']:+.2f} deg (+CW)")
+    if result["alignment_error_px"] is not None:
+        measurements.append(f"Alignment RMSE={result['alignment_error_px']:.2f} px")
+    lines = [status, details]
+    if measurements:
+        lines.append("  ".join(measurements))
+    for index, text in enumerate(lines):
         origin = (12, 28 + 28 * index)
         cv2.putText(overlay, text, origin, cv2.FONT_HERSHEY_SIMPLEX,
                     0.65, (0, 0, 0), 4, cv2.LINE_AA)
