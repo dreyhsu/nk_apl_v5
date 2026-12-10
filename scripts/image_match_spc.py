@@ -226,6 +226,8 @@ def draw_chart(ax, rows, metric, limits, unset, empty):
     ax.set_xticks([i + 1 for i in ticks])
     ax.set_xticklabels([f'{i + 1}\n{rows[i]["datetime_utc"]:%m-%d %H:%M:%S}' for i in ticks], fontsize=8)
     ax.set_xlim(0.5, len(rows) + 0.5)
+    if metric == 'match_score':
+        ax.set_ylim(-1, 1)
     ax.set_xlabel('Record / UTC')
     ax.set_ylabel(metric)
     ax.grid(True, alpha=0.2)

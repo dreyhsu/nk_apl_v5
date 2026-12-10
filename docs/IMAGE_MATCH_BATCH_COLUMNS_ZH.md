@@ -179,6 +179,9 @@ python scripts/image_match_spc.py \
 輸出 `match_score.png`、`ng_gap.png`、`brightness.png`、`contrast.png`、`sharpness.png`
 及 `overview.png`。圖上顯示時間、紀錄數、有效值數及缺值數，既有同名 PNG 會更新。
 
+`match_score` 的 Y 軸固定為 **[-1, 1]**，個別圖與總覽皆適用；其他指標自動縮放。
+原始分數與 JSON 界線不重新換算或截斷，超出此顯示範圍的界線仍在圖例顯示原值。
+
 ### 五條界線與初始化
 
 | 名稱 | 中文 | 來源與意義 |
