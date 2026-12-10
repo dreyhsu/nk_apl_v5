@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "baseline": {
+    "source": "/Users/chihjuihsu/Documents/python_script/nk_apl_v5/test_output/image_match_spc_source.xlsx",
+    "created_at_utc": "2026-12-10T02:59:13.177271+00:00",
+    "start_utc": "2026-11-05T02:41:00.085000+00:00",
+    "end_utc": "2026-11-05T09:08:28.221000+00:00",
+    "record_count": 225,
+    "window_size": 500,
+    "method": "individuals_moving_range",
+    "sigma_multiplier": 3,
+    "d2": 1.128,
+    "missing_values": "skip for calculation; moving ranges use successive valid observations"
+  },
+  "metrics": {
+    "match_score": {
+      "usl": null,
+      "ucl": 1.1080633598485787,
+      "cl": 0.9162878745132023,
+      "lcl": 0.7245123891778258,
+      "lsl": 0.77,
+      "baseline_valid_count": 225
+    },
+    "ng_gap": {
+      "usl": null,
+      "ucl": 0.31920317732620507,
+      "cl": 0.0611790676911672,
+      "lcl": -0.19684504194387065,
+      "lsl": 0.05,
+      "baseline_valid_count": 225
+    },
+    "brightness": {
+      "usl": null,
+      "ucl": 129.99379296639452,
+      "cl": 108.93006778143955,
+      "lcl": 87.86634259648457,
+      "lsl": null,
+      "baseline_valid_count": 178
+    },
+    "contrast": {
+      "usl": null,
+      "ucl": 75.14521115603208,
+      "cl": 69.46510070515083,
+      "lcl": 63.784990254269594,
+      "lsl": null,
+      "baseline_valid_count": 178
+    },
+    "sharpness": {
+      "usl": null,
+      "ucl": 2639.454224433293,
+      "cl": 2079.997228497004,
+      "lcl": 1520.5402325607151,
+      "lsl": null,
+      "baseline_valid_count": 178
+    }
+  }
+}

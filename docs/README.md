@@ -1,5 +1,9 @@
 # NK APL 文件索引
 
+## 離線影像分析
+
+- [批次影像比對欄位與 SPC 圖表說明](IMAGE_MATCH_BATCH_COLUMNS_ZH.md)：完整中文欄位解釋、品質算法、最近 500 筆 SPC 圖與 JSON 基準維護。
+
 ## APL_1109 版本現況
 
 最新本機修改：[Capture 與持續取像分離：實作及驗證紀錄](APL_CAPTURE_STREAM_ISOLATION_IMPLEMENTATION_20261109_ZH.md)。背景自動比對、手動拍照身分固定、存證交易與停止保護已實作；370 項 PC 回歸中 366 通過、4 項影片缺失跳過。尚未部署／驗收 SmartCam。
