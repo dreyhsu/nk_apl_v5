@@ -18,6 +18,7 @@ from zipfile import BadZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ('match_score', 'ng_gap', 'brightness', 'contrast', 'sharpness')
+PASS_ONLY_METRICS = ('match_score', 'ng_gap')
 LIMITS = ('usl', 'ucl', 'cl', 'lcl', 'lsl')
 WINDOW = 500
 
@@ -43,6 +44,16 @@ def utc_datetime(value):
     return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
 
 
+def metric_values(rows, metric):
+    """Keep the common record positions, excluding non-PASS score observations."""
+    return [None if metric in PASS_ONLY_METRICS and row.get('detect_result') != 'PASS'
+            else finite_number(row[metric]) for row in rows]
+
+
+def excluded_count(rows, metric):
+    return sum(row.get('detect_result') != 'PASS' for row in rows) if metric in PASS_ONLY_METRICS else 0
+
+
 def read_window(path):
     from openpyxl import load_workbook
 
@@ -52,7 +63,7 @@ def read_window(path):
             raise ValueError('Excel must contain an Images worksheet')
         iterator = workbook['Images'].iter_rows(values_only=True)
         headers = next(iterator, ())
-        required = ('datetime_utc', 'threshold', 'min_gap', *METRICS)
+        required = ('datetime_utc', 'detect_result', 'threshold', 'min_gap', *METRICS)
         missing = [name for name in required if name not in headers]
         if missing:
             raise ValueError('Missing columns: ' + ', '.join(missing)
@@ -94,17 +105,19 @@ def control_limits(values):
 def initialize_config(rows, source):
     specs = {}
     for column in ('threshold', 'min_gap'):
-        values = {number for row in rows if (number := finite_number(row[column])) is not None}
+        values = {number for row in rows if row.get('detect_result') == 'PASS'
+                  and (number := finite_number(row[column])) is not None}
         if len(values) > 1:
             raise ValueError(f'Mixed {column} values in the selected records; split reports by matching configuration')
         specs[column] = next(iter(values), None)
     metrics = {}
     for metric in METRICS:
-        values = [row[metric] for row in rows]
+        values = metric_values(rows, metric)
         metrics[metric] = dict(usl=None, **control_limits(values),
                                lsl=specs['threshold'] if metric == 'match_score' else
                                specs['min_gap'] if metric == 'ng_gap' else None,
-                               baseline_valid_count=sum(finite_number(v) is not None for v in values))
+                               baseline_valid_count=sum(v is not None for v in values),
+                               sample_filter='detect_result == PASS' if metric in PASS_ONLY_METRICS else 'all records')
     config = {
         'version': 1,
         'baseline': {
@@ -186,7 +199,7 @@ def draw_chart(ax, rows, metric, limits, unset, empty):
     from matplotlib.lines import Line2D
 
     x = list(range(1, len(rows) + 1))
-    values = [finite_number(row[metric]) for row in rows]
+    values = metric_values(rows, metric)
     valid = [(index, value) for index, value in zip(x, values) if value is not None]
     ax.plot(x, [float('nan') if value is None else value for value in values],
             color='#2463a5', linewidth=0.9, marker='.', markersize=3, label='Observed')
@@ -219,7 +232,9 @@ def draw_chart(ax, rows, metric, limits, unset, empty):
             labels.append(f'{label} ({len(points)})')
     if not valid:
         ax.text(0.5, 0.5, empty, transform=ax.transAxes, ha='center', va='center')
-    ax.set_title(f'{metric} | records={len(rows)}, valid={len(valid)}, missing={len(rows) - len(valid)}',
+    excluded = excluded_count(rows, metric)
+    suffix = f', excluded non-PASS={excluded}' if metric in PASS_ONLY_METRICS else ''
+    ax.set_title(f'{metric} | records={len(rows)}, valid={len(valid)}, missing={len(rows) - len(valid) - excluded}{suffix}',
                  loc='left', fontsize=10)
     ticks = sorted({round(i * (len(rows) - 1) / min(5, len(rows) - 1))
                     for i in range(min(6, len(rows)))}) if len(rows) > 1 else [0]
@@ -288,8 +303,10 @@ def main(argv=None):
         print(f'{"Created" if created else "Loaded (unchanged)"} baseline: {config_path}')
         print(f'Selected {len(rows)} records, {rows[0]["datetime_utc"].isoformat()} to {rows[-1]["datetime_utc"].isoformat()}')
         for metric in METRICS:
-            count = sum(finite_number(row[metric]) is not None for row in rows)
-            print(f'{metric}: valid={count}, missing={len(rows) - count}')
+            count = sum(value is not None for value in metric_values(rows, metric))
+            excluded = excluded_count(rows, metric)
+            suffix = f', excluded non-PASS={excluded}' if metric in PASS_ONLY_METRICS else ''
+            print(f'{metric}: valid={count}, missing={len(rows) - count - excluded}{suffix}')
             if count < 2:
                 print(f'Warning: {metric} has fewer than two valid observations', file=sys.stderr)
         for path in render_charts(rows, config, output):

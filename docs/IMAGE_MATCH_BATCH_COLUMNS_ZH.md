@@ -172,12 +172,16 @@ python scripts/image_match_spc.py \
 
 工具讀取 `Images`，依 `datetime_utc` 由舊到新排序後取最後 500 筆，少於 500 筆時全部使用。
 相同時間保留原始列順序。無效時間略過並提示；無有效時間或缺少必要欄位則停止。
-包含所有判定結果，不會自動只篩 PASS，也不會模擬連續命中。
+共同視窗保留所有判定結果，不會模擬連續命中。
+`match_score` 與 `ng_gap` 僅使用 `detect_result` 等於 `PASS` 的數值，
+適用於圖表、超限標記、有效點數及首次 JSON 管制線計算。
+非 PASS 紀錄保留原始橫軸位置並顯示缺口，不回補更早的 PASS 紀錄；其他三個指標維持原本的取值方式。
 
 五個指標共用這批紀錄；空白、非數值、布林值或非有限數值保留缺口，不補零、不補更早資料。
 因此品質指標可能只有少量有效點，但橫軸位置仍與匹配分數一致。
 輸出 `match_score.png`、`ng_gap.png`、`brightness.png`、`contrast.png`、`sharpness.png`
 及 `overview.png`。圖上顯示時間、紀錄數、有效值數及缺值數，既有同名 PNG 會更新。
+兩個匹配指標另顯示 `excluded non-PASS`，與 PASS 紀錄中的缺值分開計數。
 
 `match_score` 的 Y 軸固定為 **[-1, 1]**，個別圖與總覽皆適用；其他指標自動縮放。
 原始分數與 JSON 界線不重新換算或截斷，超出此顯示範圍的界線仍在圖例顯示原值。
@@ -206,8 +210,8 @@ LCL = CL - 3 × σ估計
 缺值不參與統計，MR 使用前後有效觀測值，即使中間有空白紀錄。
 管制線不截斷到像素或分數理論範圍。一個有效值只設定 CL，沒有有效值時三線皆為 `null`，並提示資料不足。
 
-`match_score.lsl` 取所選資料的 `threshold`，`ng_gap.lsl` 取 `min_gap`；沒有有效門檻則為 `null`。
-其他 USL／LSL 一律先設為 `null`。初始化範圍若包含多個不同 `threshold` 或 `min_gap`，
+`match_score.lsl` 取所選 PASS 資料的 `threshold`，`ng_gap.lsl` 取 PASS 資料的 `min_gap`；沒有有效門檻則為 `null`。
+其他 USL／LSL 一律先設為 `null`。初始化範圍的 PASS 紀錄若包含多個不同 `threshold` 或 `min_gap`，
 會停止並要求先分開不同設定的報表，避免混用標準。
 
 ### JSON 維護
@@ -215,6 +219,9 @@ LCL = CL - 3 × σ估計
 本分支附帶的 `config/image_match_spc.json` 已由驗證報表
 `test_output/image_match_spc_source.xlsx` 初始化：共 225 筆，品質指標各 178 個有效值。
 這是本機測試資料的探索基準；使用其他正式基準時，請指定新的 JSON 路徑重新初始化，或手動維護界線。
+該既有基準建立於加入 PASS 篩選之前，兩個匹配指標包含全部 225 筆。
+程式不自動覆寫舊基準；需要 PASS 專用界線時，請用例如 `--config test_output/image_match_spc_pass.json`
+建立新基準。新建設定的各指標以 `sample_filter` 記錄取樣條件。
 
 JSON 保存 `version: 1`、`baseline` 來源／時間範圍／有效點數／算法，以及 `metrics` 中每個指標的五個界線。
 例如某個指標的內容可能如下，數字僅為格式範例：

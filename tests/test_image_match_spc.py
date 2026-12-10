@@ -4,6 +4,7 @@ import contextlib
 from datetime import datetime, timedelta, timezone
 import io
 import json
+import math
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,7 +14,7 @@ from openpyxl import Workbook
 
 from scripts.image_match_spc import (
     LIMITS, METRICS, control_limits, draw_chart, finite_number, initialize_config,
-    load_or_create_config, main, outside_limits, read_window, setup_plotting,
+    load_or_create_config, main, metric_values, outside_limits, read_window, setup_plotting,
     utc_datetime, validate_config,
 )
 
@@ -83,9 +84,10 @@ class SPCReportTests(unittest.TestCase):
         self.assertIsNone(utc_datetime(123))
 
     def test_missing_columns_and_invalid_dates(self):
-        self.workbook([self.row(0)], omit=('sharpness',))
-        with self.assertRaisesRegex(ValueError, 'Missing columns: sharpness'):
-            read_window(self.source)
+        for column in ('sharpness', 'detect_result'):
+            self.workbook([self.row(0)], omit=(column,))
+            with self.assertRaisesRegex(ValueError, 'Missing columns: ' + column):
+                read_window(self.source)
         self.workbook([self.row(0, datetime_utc='bad')])
         with self.assertRaisesRegex(ValueError, 'No records'):
             read_window(self.source)
@@ -124,6 +126,53 @@ class SPCReportTests(unittest.TestCase):
         self.assertEqual(loaded, config)
         self.assertEqual(self.config_path.read_bytes(), before)
 
+    def test_pass_only_scores_affect_baseline_and_plots_but_not_quality(self):
+        self.workbook([
+            self.row(0, match_score=0.90, ng_gap=0.10),
+            self.row(1, detect_result='NOT_MATCHED', match_score=-1., ng_gap=-0.9,
+                     threshold=0.4, min_gap=0.4, brightness=200.),
+            self.row(2, detect_result='ERROR', match_score=-0.5, ng_gap=-1.,
+                     threshold=0.2, min_gap=0.2),
+            self.row(3, match_score=0.94, ng_gap=0.14),
+            self.row(4, match_score=None, ng_gap=None),
+        ])
+        rows, _ = read_window(self.source)
+        config = initialize_config(rows, self.source)
+        self.assertEqual(len(rows), 5)
+        for metric, mean in (('match_score', 0.92), ('ng_gap', 0.12)):
+            limits = config['metrics'][metric]
+            self.assertAlmostEqual(limits['cl'], mean)
+            self.assertAlmostEqual(limits['ucl'], mean + 3 * 0.04 / 1.128)
+            self.assertEqual(limits['baseline_valid_count'], 2)
+            self.assertEqual(limits['sample_filter'], 'detect_result == PASS')
+        self.assertEqual(config['metrics']['match_score']['lsl'], 0.77)
+        self.assertEqual(config['metrics']['ng_gap']['lsl'], 0.05)
+        self.assertEqual(config['metrics']['brightness']['baseline_valid_count'], 5)
+        self.assertEqual(metric_values(rows, 'brightness')[1], 200.)
+        plt, unset, empty = setup_plotting()
+        for metric in ('match_score', 'ng_gap'):
+            fig, ax = plt.subplots()
+            try:
+                draw_chart(ax, rows, metric, config['metrics'][metric], unset, empty)
+                plotted = ax.lines[0].get_ydata()
+                self.assertEqual(list(ax.lines[0].get_xdata()), [1, 2, 3, 4, 5])
+                self.assertTrue(all(math.isnan(plotted[index]) for index in (1, 2, 4)))
+                self.assertEqual(len(ax.collections), 0)
+                self.assertIn('valid=2, missing=1, excluded non-PASS=2', ax.get_title(loc='left'))
+            finally:
+                plt.close(fig)
+
+    def test_no_pass_in_latest_window_does_not_backfill_older_passes(self):
+        self.workbook([self.row(0), self.row(1)] +
+                      [self.row(i, detect_result='NOT_MATCHED') for i in range(2, 502)])
+        rows, _ = read_window(self.source)
+        config = initialize_config(rows, self.source)
+        self.assertEqual(len(rows), 500)
+        for metric in ('match_score', 'ng_gap'):
+            self.assertEqual(metric_values(rows, metric), [None] * 500)
+            self.assertEqual(config['metrics'][metric]['baseline_valid_count'], 0)
+            self.assertTrue(all(config['metrics'][metric][name] is None for name in LIMITS))
+
     def test_validation_and_boundary_flags(self):
         self.workbook([self.row(0)])
         config = initialize_config(read_window(self.source)[0], self.source)
@@ -153,7 +202,7 @@ class SPCReportTests(unittest.TestCase):
             draw_chart(ax, rows, 'match_score', dict(usl=None, ucl=0.9, cl=0.8, lcl=0.7, lsl=0.77),
                        unset, empty)
             self.assertEqual(list(ax.lines[0].get_xdata()), [1, 2, 3])
-            self.assertTrue(__import__('math').isnan(ax.lines[0].get_ydata()[1]))
+            self.assertTrue(math.isnan(ax.lines[0].get_ydata()[1]))
             self.assertEqual(len(ax.collections), 2)
             self.assertIn('USL = ' + unset, [text.get_text() for text in ax.get_legend().get_texts()])
         finally:
